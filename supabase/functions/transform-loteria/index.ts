@@ -4,7 +4,7 @@ import {
   AI_DEADLINE_MS, createPrediction, firstOutput, runCharged, waitForPrediction, type ReplicateDeps,
 } from '../_shared/replicate.ts';
 import {
-  applyResultToCard, type ApplyResultDeps, assertPredictionSucceeded, buildPredictionBody, mapSpendError,
+  applyResultToCard, type ApplyResultDeps, assertPredictionSucceeded, buildPredictionBody, mapSpendError, TRANSFORM_MODEL_PATH,
   parseTransformRequest, toErrorResponse,
 } from '../_shared/transform.ts';
 
@@ -116,7 +116,7 @@ Deno.serve(async (req) => {
         console.error('transform-loteria: no se pudo reembolsar el uso', usageId, error);
       },
       run: async () => {
-        const created = await createPrediction(replicateDeps, replicateToken, buildPredictionBody(request), { deadlineAt });
+        const created = await createPrediction(replicateDeps, replicateToken, buildPredictionBody(request), { path: TRANSFORM_MODEL_PATH, deadlineAt });
         const finished = await waitForPrediction(replicateDeps, replicateToken, created, {
           timeoutMs: AI_DEADLINE_MS, intervalMs: 3000, deadlineAt,
         });

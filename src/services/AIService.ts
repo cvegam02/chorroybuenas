@@ -4,7 +4,7 @@
  * Las llamadas a Replicate se realizan vía Edge Function (transform-loteria) para
  * mantener la API key en el servidor. El frontend solo envía la imagen y recibe el resultado.
  *
- * Modelo único: GPT-Image-1.5, elegido en el servidor. No hay modelo alterno: una foto que su
+ * Modelo único: GPT-Image-2, elegido en el servidor. No hay modelo alterno: una foto que su
  * filtro de contenido rechaza no se transforma.
  */
 
