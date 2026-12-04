@@ -201,12 +201,23 @@ describe('applyResultToCard (FEAT-58, US A7)', () => {
   });
 });
 
-describe('prompts sin la marca (FEAT-58, H12)', () => {
-  it('ninguno nombra a Don Clemente Gallo', () => {
-    for (const variant of [0, 1, 2] as const) {
-      const body = buildPredictionBody({ image: IMG, promptVariant: variant, strength: 0.3, setId: null, cardId: null });
-      expect(String(body.input.prompt)).not.toMatch(/clemente|gallo/i);
-      expect(String(body.input.prompt)).toMatch(/1940s Mexican loter[ií]a/i);
+describe('prompts (Don Clemente, pedido por Carlos el 2026-12-04)', () => {
+  const promptOf = (variant: 0 | 1 | 2) =>
+    String(buildPredictionBody({ image: IMG, promptVariant: variant, strength: 0.3, setId: null, cardId: null }).input.prompt);
+
+  it('la variante 0 exige fidelidad a la foto: mismo encuadre, sin agregar ni quitar nada', () => {
+    const p = promptOf(0);
+    expect(p).toContain('Lotería Don Clemente');
+    expect(p).toContain('Fidelity (most important)');
+    expect(p).toContain('Keep the exact same');
+    expect(p).toContain('do not draw a rooster');
+    expect(p).toContain('Style blend');
+    expect(p).toContain('must be kept and copied exactly');
+  });
+
+  it('las variantes 1 y 2 conservan el estilo original de Don Clemente Gallo', () => {
+    for (const variant of [1, 2] as const) {
+      expect(promptOf(variant)).toContain('Style: Traditional Don Clemente Gallo vintage lithograph from the 1940s.');
     }
   });
 });
