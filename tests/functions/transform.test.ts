@@ -81,14 +81,14 @@ describe('parseTransformRequest', () => {
 describe('buildPredictionBody', () => {
   const base = { image: IMG, promptVariant: 0 as const, strength: 0.5, setId: null };
 
-  it('gpt-image-2: se llama por nombre (sin versión fija) y sin input_fidelity, que ya no existe', () => {
-    expect(TRANSFORM_MODEL_PATH).toBe('/models/openai/gpt-image-2/predictions');
+  it('gpt-image-2.5-flare: se llama por nombre (sin versión fija) y sin input_fidelity, que ya no existe', () => {
+    expect(TRANSFORM_MODEL_PATH).toBe('/models/openai/gpt-image-2.5-flare/predictions');
     const body = buildPredictionBody(base);
     expect(body).not.toHaveProperty('version');
     expect(body.input).not.toHaveProperty('input_fidelity');
   });
 
-  it('gpt-image-2: misma imagen, 2:3, calidad low y prompt según variante', () => {
+  it('gpt-image-2.5-flare: misma imagen, 2:3, calidad low y prompt según variante', () => {
     const high = buildPredictionBody(base).input as Record<string, unknown>;
     expect(high).toMatchObject({ input_images: [IMG], aspect_ratio: '2:3', quality: 'low', output_format: 'webp' });
     const low = buildPredictionBody({ ...base, strength: 0.3, promptVariant: 2 }).input as Record<string, unknown>;
@@ -205,14 +205,23 @@ describe('prompts (Don Clemente, pedido por Carlos el 2026-12-04)', () => {
   const promptOf = (variant: 0 | 1 | 2) =>
     String(buildPredictionBody({ image: IMG, promptVariant: variant, strength: 0.3, setId: null, cardId: null }).input.prompt);
 
-  it('la variante 0 exige fidelidad a la foto: mismo encuadre, sin agregar ni quitar nada', () => {
+  it('la variante 0 pide una carta de lotería dibujada a tinta, impresa como revista de los 50, con fondo repintado y marco', () => {
+    const body = buildPredictionBody({ image: IMG, promptVariant: 0, strength: 0.3, setId: null, cardId: null });
+    expect(body.input.input_images).toEqual([IMG]);
     const p = promptOf(0);
-    expect(p).toContain('Lotería Don Clemente');
-    expect(p).toContain('Fidelity (most important)');
-    expect(p).toContain('Keep the exact same');
-    expect(p).toContain('do not draw a rooster');
-    expect(p).toContain('Style blend');
-    expect(p).toContain('must be kept and copied exactly');
+    expect(p).toContain('authentic vintage Mexican Lotería card of the 1940s');
+    expect(p).toContain('1950s illustrated magazine, comic book or children');
+    expect(p).toContain('STYLIZATION (slightly less realistic)');
+    expect(p).toContain('Repaint the background in bold, vivid lotería colors');
+    expect(p).toContain('thin black rectangular frame line inside a clean cream card margin');
+    expect(p).toContain('do not add body parts, people or animals that are not visible in the photo');
+    expect(p).toContain('no sepia');
+    expect(p).toContain('never green, blue or light');
+    expect(p).toContain('glasses resting on the head stay on the head');
+  });
+
+  it('la variante 0 ya no nombra la marca «Don Clemente»', () => {
+    expect(promptOf(0)).not.toMatch(/clemente|gallo/i);
   });
 
   it('las variantes 1 y 2 conservan el estilo original de Don Clemente Gallo', () => {
