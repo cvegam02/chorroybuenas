@@ -1,6 +1,6 @@
 # Configurar Replicate (IA Lotería) vía Edge Function
 
-La transformación de imágenes a estilo Lotería usa Replicate (GPT-Image-2). La API key se guarda como **secret en Supabase** para no exponerla en el frontend.
+La transformación de imágenes a estilo Lotería usa Replicate (GPT-Image-2.5 flare). La API key se guarda como **secret en Supabase** para no exponerla en el frontend.
 
 ## 1. Obtener token de Replicate
 
