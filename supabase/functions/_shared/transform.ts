@@ -1,11 +1,12 @@
 import type { Prediction } from './replicate.ts';
 import { fail, isUuid, validateImageDataUri, type ParseResult } from './validation.ts';
 
-/** Modelo oficial de Replicate: se llama por su nombre, sin versión fija (gpt-image-1.5 ya no existe). */
-export const TRANSFORM_MODEL_PATH = '/models/openai/gpt-image-2/predictions';
+/** Modelo oficial de Replicate: se llama por su nombre, sin versión fija (gpt-image-1.5 ya no existe; Carlos eligió gpt-image-2.5-flare el 2026-12-04). */
+export const TRANSFORM_MODEL_PATH = '/models/openai/gpt-image-2.5-flare/predictions';
 const DEFAULT_PROMPT_STRENGTH = 0.5;
 
-// Prompt original con «Don Clemente Gallo» (se había quitado en FEAT-58 H12; Carlos lo pidió de vuelta el 2026-12-04)
+// Cola de las variantes 1 y 2 (reintentos por filtro de contenido): conserva el estilo original con «Don Clemente Gallo».
+// La variante 0 ya no nombra la marca (FEAT-58 H12, 2026-12-04).
 const LOTERIA_PROMPT_TAIL = `
 Style: Traditional Don Clemente Gallo vintage lithograph from the 1940s. 
 Visual details:
@@ -17,47 +18,39 @@ Visual details:
 The output should look like a hand-painted card from a vintage Loteria set.`;
 
 const PROMPTS: Record<0 | 1 | 2, string> = {
-  0: `Transform this photo into a traditional Mexican lotería card illustration, inspired by the
-classic Lotería Don Clemente cards (1940s printed edition, like the card "El Gallo"),
-blended with a hand-drawn vintage engraving look.
+  0: `Create an original hand-inked illustration as an authentic vintage Mexican Lotería card of the 1940s, based on the uploaded photograph. Redraw the entire scene from scratch as an ink drawing that was hand-colored and then printed: never a photo filter and never a smooth digital painting.
 
-Style blend:
-- Hand-drawn folk-art illustration with simplified shapes and a charming, slightly naive
-  feel, but with a detailed and recognizable face.
-- Bold black ink contour lines around every shape.
-- Colors mostly filled as flat solid areas, combined with moderate engraving-style
-  cross-hatching for shading in folds, hair, shadows and depth. Not overly dense.
-- Background redrawn with simplified shapes and flat color areas, with light hatching
-  for texture, keeping its details recognizable but less busy than the photo.
-- Old printing feel: subtle color misregistration where colors don't perfectly match
-  the black lines, light halftone dots, ink texture and speckles, inside the illustration
-  only.
+SUBJECTS (people, animals, objects)
+- Drawn with confident black ink contours of medium weight and expressive, slightly irregular lines.
+- Rich in detail, with fine ink hatching and cross-hatching that models hair, fur, fabric, leather, folds and faces. Details are visible but not heavy.
+- Faces and animals keep a strong likeness: real face shape, features, expression, hairstyle, glasses, age. Natural skin tones with soft shading. Keep the exact real color of the eyes (dark eyes stay dark brown or black, never green, blue or light), and the real color of hair, eyebrows and skin: never recolor eyes, hair or skin for artistic effect. Accessories stay exactly where they are in the photo: glasses resting on the head stay on the head and are never moved onto the eyes. If the eyes are in shadow or hard to see, draw them dark brown.
+- Keep their real colors, enriched and saturated: clothing, fur, objects and materials look vivid and warm.
+- Keep every person, animal and object of the photo. Do not invent subjects and do not add body parts, people or animals that are not visible in the photo. If a hand or limb only holds or touches the main object, leave it out and show the object complete, with nothing coming out of it.
 
-Colors: soft pastel palette with a traditional lotería feel: light butter yellow, pale
-pink, mint green, baby blue, soft peach, lavender and light warm browns. Light and gentle,
-never dark or heavily saturated.
+STYLIZATION (slightly less realistic)
+- It must read clearly as an illustration, not as a realistic portrait. Stylize a little: simplified anatomy and proportions, slightly bolder and simpler shapes, and a touch of caricature in the most distinctive features.
+- Faces keep a clear likeness but are drawn as illustrated characters: smoother skin, simplified wrinkles and no pores, slightly larger and more expressive eyes, simple clear shapes for lips, nose and brows, and less fine hatching on the face than on the rest.
+- Hands, hair, clothing folds and objects are simplified into clear, confident shapes with fewer fine details.
+- Only a little stylization: the people must still be easy to recognize.
 
-Fidelity (most important): redraw ONLY what is visible in the photo. Keep the exact same
-framing, crop, pose, camera angle and composition. Do not extend the image, do not add
-body parts, people, objects or background elements that are not in the photo, and do not
-remove anything that is. If the photo is cut at the waist or chest, the illustration is
-cut at the same place. Keep the person's face, features, hairstyle, expression and
-clothing recognizable, with their real colors shifted to lighter pastel tones.
-Any text, letters, logos or prints that appear in the photo (on t-shirts, clothing, signs
-or objects) must be kept and copied exactly: same words, same spelling, same position and
-same lettering style, redrawn in the illustration style.
+BACKGROUND
+- Repaint the background in bold, vivid lotería colors even if the photo's background is gray or plain: turquoise, mustard yellow, magenta pink, sky blue, leaf green and coral, as large simple areas or soft washes.
+- The color has an uneven, hand-painted gouache texture: mottled, with soft irregular gradients and visible pigment grain.
+- Recognizable background elements (furniture, floor, walls, objects) are kept but simplified, with little detail, so the subjects stand out. Simple cast shadows on the ground made of ink hatching.
 
-Subject: the person is drawn directly over the background, outlined only with the black
-contour line. No white outline, no halo, no glow, no sticker effect and no white gap
-around the person.
+ERA AND PRINTING STYLE
+- It looks printed in a 1950s illustrated magazine, comic book or children's storybook: four-color offset printing with visible Ben-Day halftone dots in the shadows and color areas, and slight color misregistration, with the colors a little off from the black line art.
+- Mid-century retro illustration look: bold poster-like colors, crisp dark inked linework like a comic book inker, and a limited ink palette of cyan, magenta, yellow and black mixed together.
+- The paper stays clean and neutral: the retro look comes from the printing and the drawing, not from yellowing, sepia or aged paper.
 
-Frame: clean, crisp, brand-new card border in solid flat white, with a sharp thin black
-rectangular line around the scene. The frame must look freshly printed: no aging, no paper
-texture, no stains, no yellowing, no worn edges.
+PRINT TEXTURE
+- Visible, rough printed ink grain over the whole image: speckles, stippling and slightly uneven ink coverage, like an old lithograph.
+- Clean, neutral light colors in whites; no sepia, no yellow cast over the whole image.
 
-Use the classic card only as a style reference: do not draw a rooster or any other
-character from it. Do not add any new text that is not in the photo: no title, no card
-name, no numbers, no watermark.`,
+FRAME
+Surround the scene with a thin black rectangular frame line inside a clean cream card margin.
+
+No added text, numbers, titles or watermarks. No smooth digital painting, no photographic look, no 3D, no anime, no flat vector art.`,
   1: `Create an original 2D folk art illustration inspired by the input image.
 Do NOT preserve exact facial features, body proportions, or identity.
 The result must be an original character.${LOTERIA_PROMPT_TAIL}`,
