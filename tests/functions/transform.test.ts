@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  applyResultToCard, assertPredictionSucceeded, buildPredictionBody, mapSpendError, parseTransformRequest, toErrorResponse,
+  applyResultToCard, assertPredictionSucceeded, buildPredictionBody, mapSpendError, parseTransformRequest, toErrorResponse, TRANSFORM_MODEL_PATH,
   type ApplyResultDeps,
 } from '../../supabase/functions/_shared/transform.ts';
 import { isUuid, validateImageDataUri } from '../../supabase/functions/_shared/validation.ts';
@@ -64,7 +64,7 @@ describe('parseTransformRequest', () => {
     expect(asked).toEqual(plain);
     if (!asked.ok || !plain.ok) throw new Error('la petición debía ser válida');
     const body = buildPredictionBody(asked.value);
-    expect(body.version).toBe(buildPredictionBody(plain.value).version);
+    expect(body).toEqual(buildPredictionBody(plain.value));
     expect(body.input).toMatchObject({ input_images: [IMG] });
   });
 
@@ -81,11 +81,17 @@ describe('parseTransformRequest', () => {
 describe('buildPredictionBody', () => {
   const base = { image: IMG, promptVariant: 0 as const, strength: 0.5, setId: null };
 
-  it('gpt-image: fidelidad alta sobre 0.4 y prompt según variante', () => {
+  it('gpt-image-2: se llama por nombre (sin versión fija) y sin input_fidelity, que ya no existe', () => {
+    expect(TRANSFORM_MODEL_PATH).toBe('/models/openai/gpt-image-2/predictions');
+    const body = buildPredictionBody(base);
+    expect(body).not.toHaveProperty('version');
+    expect(body.input).not.toHaveProperty('input_fidelity');
+  });
+
+  it('gpt-image-2: misma imagen, 2:3, calidad low y prompt según variante', () => {
     const high = buildPredictionBody(base).input as Record<string, unknown>;
-    expect(high).toMatchObject({ input_images: [IMG], input_fidelity: 'high', aspect_ratio: '2:3' });
+    expect(high).toMatchObject({ input_images: [IMG], aspect_ratio: '2:3', quality: 'low', output_format: 'webp' });
     const low = buildPredictionBody({ ...base, strength: 0.3, promptVariant: 2 }).input as Record<string, unknown>;
-    expect(low.input_fidelity).toBe('low');
     expect(low.prompt).toContain('symbolic illustration');
     expect(low.prompt).not.toBe(high.prompt);
   });

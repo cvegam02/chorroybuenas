@@ -1,9 +1,9 @@
 import type { Prediction } from './replicate.ts';
 import { fail, isUuid, validateImageDataUri, type ParseResult } from './validation.ts';
 
-const GPT_IMAGE_VERSION = '118f53498ea7319519229b2d5bd0d4a69e3d77eb60d6292d5db38125534dc1ca';
+/** Modelo oficial de Replicate: se llama por su nombre, sin versión fija (gpt-image-1.5 ya no existe). */
+export const TRANSFORM_MODEL_PATH = '/models/openai/gpt-image-2/predictions';
 const DEFAULT_PROMPT_STRENGTH = 0.5;
-const HIGH_FIDELITY_THRESHOLD = 0.4;
 
 // Sin nombrar marcas: solo se describe el estilo (FEAT-58, H12)
 const LOTERIA_PROMPT_TAIL = `
@@ -59,13 +59,11 @@ export function parseTransformRequest(body: unknown): ParseResult<TransformReque
 }
 
 /** Cuerpo de la predicción de Replicate. */
-export function buildPredictionBody(req: TransformRequest): { version: string; input: Record<string, unknown> } {
+export function buildPredictionBody(req: TransformRequest): { input: Record<string, unknown> } {
   return {
-    version: GPT_IMAGE_VERSION,
     input: {
       input_images: [req.image],
       prompt: PROMPTS[req.promptVariant],
-      input_fidelity: req.strength > HIGH_FIDELITY_THRESHOLD ? 'high' : 'low',
       quality: 'low',
       aspect_ratio: '2:3',
       output_format: 'webp',
