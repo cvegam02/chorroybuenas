@@ -200,6 +200,7 @@ Una por una, antes de la historia que la necesita. Entre paréntesis, la recomen
 - **Cómo afecta:** riesgo legal si se conoce cómo se generan las cartas; no aporta al resultado más que una descripción del estilo.
 - **Solución:** describir el estilo sin la marca («1940s Mexican lotería lithograph…») y probar que el resultado no empeore; quitar la copia de `AIService.ts`.
 - **Reglas de negocio:** ninguna (§6 sigue con un solo estilo).
+- **2026-12-04 — revertido a petición de Carlos:** con gpt-image-2 las transformaciones se veían menos bonitas y Carlos pidió volver al prompt original con «Traditional Don Clemente Gallo vintage lithograph from the 1940s» (descartados: subir la calidad a `medium`; ajustar el prompt sin la marca). Se asume el riesgo legal descrito arriba. El mismo día, tras probar en Replicate con gpt-image-2, Carlos entregó un prompt nuevo para la variante 0 (mezcla de lotería tradicional y grabado a mano: contornos negros gruesos, colores planos con sombreado de achurado moderado, rostro detallado y reconocible, fondo simplificado y paleta pastel suave; fidelidad a la foto con el mismo encuadre sin agregar ni quitar nada, copiando exacto cualquier texto o logo de la foto; marco blanco nuevo con línea negra delgada); las variantes 1 y 2 conservan el estilo anterior. Prueba en `tests/functions/transform.test.ts`.
 
 ### H13 — Reintentos por filtro de contenido (verificar)
 
