@@ -5,9 +5,9 @@ import { fail, isUuid, validateImageDataUri, type ParseResult } from './validati
 export const TRANSFORM_MODEL_PATH = '/models/openai/gpt-image-2/predictions';
 const DEFAULT_PROMPT_STRENGTH = 0.5;
 
-// Sin nombrar marcas: solo se describe el estilo (FEAT-58, H12)
+// Prompt original con «Don Clemente Gallo» (se había quitado en FEAT-58 H12; Carlos lo pidió de vuelta el 2026-12-04)
 const LOTERIA_PROMPT_TAIL = `
-Style: classic 1940s Mexican lotería card, vintage lithograph print. 
+Style: Traditional Don Clemente Gallo vintage lithograph from the 1940s. 
 Visual details:
 - Bold, thick black ink outlines. Naive folk art drawing style.
 - Vibrant primary colors (Mexican pink, deep teal, sunflower yellow).
@@ -17,7 +17,47 @@ Visual details:
 The output should look like a hand-painted card from a vintage Loteria set.`;
 
 const PROMPTS: Record<0 | 1 | 2, string> = {
-  0: `Authentic Mexican Loteria card illustration. Style: classic 1940s Mexican lotería card, vintage lithograph print. Visual details: - Subject MUST keep the exact features, pose, and silhouette from the input image. - Bold, thick black ink outlines. Naive folk art drawing style. - Vibrant primary colors (Mexican pink, deep teal, sunflower yellow). - Flat, solid colors with visible ink texture and aged paper grain. - NO 3D, NO photorealism, NO modern digital gradients. - NO text, NO borders inside the image. The output should look like a hand-painted card from a vintage Loteria set.`,
+  0: `Transform this photo into a traditional Mexican lotería card illustration, inspired by the
+classic Lotería Don Clemente cards (1940s printed edition, like the card "El Gallo"),
+blended with a hand-drawn vintage engraving look.
+
+Style blend:
+- Hand-drawn folk-art illustration with simplified shapes and a charming, slightly naive
+  feel, but with a detailed and recognizable face.
+- Bold black ink contour lines around every shape.
+- Colors mostly filled as flat solid areas, combined with moderate engraving-style
+  cross-hatching for shading in folds, hair, shadows and depth. Not overly dense.
+- Background redrawn with simplified shapes and flat color areas, with light hatching
+  for texture, keeping its details recognizable but less busy than the photo.
+- Old printing feel: subtle color misregistration where colors don't perfectly match
+  the black lines, light halftone dots, ink texture and speckles, inside the illustration
+  only.
+
+Colors: soft pastel palette with a traditional lotería feel: light butter yellow, pale
+pink, mint green, baby blue, soft peach, lavender and light warm browns. Light and gentle,
+never dark or heavily saturated.
+
+Fidelity (most important): redraw ONLY what is visible in the photo. Keep the exact same
+framing, crop, pose, camera angle and composition. Do not extend the image, do not add
+body parts, people, objects or background elements that are not in the photo, and do not
+remove anything that is. If the photo is cut at the waist or chest, the illustration is
+cut at the same place. Keep the person's face, features, hairstyle, expression and
+clothing recognizable, with their real colors shifted to lighter pastel tones.
+Any text, letters, logos or prints that appear in the photo (on t-shirts, clothing, signs
+or objects) must be kept and copied exactly: same words, same spelling, same position and
+same lettering style, redrawn in the illustration style.
+
+Subject: the person is drawn directly over the background, outlined only with the black
+contour line. No white outline, no halo, no glow, no sticker effect and no white gap
+around the person.
+
+Frame: clean, crisp, brand-new card border in solid flat white, with a sharp thin black
+rectangular line around the scene. The frame must look freshly printed: no aging, no paper
+texture, no stains, no yellowing, no worn edges.
+
+Use the classic card only as a style reference: do not draw a rooster or any other
+character from it. Do not add any new text that is not in the photo: no title, no card
+name, no numbers, no watermark.`,
   1: `Create an original 2D folk art illustration inspired by the input image.
 Do NOT preserve exact facial features, body proportions, or identity.
 The result must be an original character.${LOTERIA_PROMPT_TAIL}`,
