@@ -14,7 +14,7 @@
 }
 
 .my-guest-loterias__upload {
-  background: var(--color-primary);
+  background: var(--color-primary-dark);
   color: var(--color-text-inverted);
   text-decoration: none;
 }

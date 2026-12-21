@@ -10,7 +10,7 @@
   box-sizing: border-box;
   width: 220px;
   padding: 6px;
-  border: 1px solid var(--color-primary-lightest);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-bg-surface);
   box-shadow: var(--shadow-lg);
@@ -58,7 +58,7 @@
 .loteria-menu__divider {
   height: 1px;
   margin: 4px 8px;
-  background: var(--color-primary-lightest);
+  background: var(--color-border);
 }
 
 /* Hoja inferior */
@@ -89,7 +89,7 @@
   height: 5px;
   margin-bottom: 8px;
   border-radius: var(--radius-full);
-  background: var(--color-primary-lightest);
+  background: var(--color-border-dark);
 }
 
 .loteria-menu__sheet-header {
@@ -98,7 +98,7 @@
   gap: 12px;
   margin-bottom: 6px;
   padding: 4px 4px 12px;
-  border-bottom: 1px solid var(--color-primary-lightest);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .loteria-menu__sheet-thumb {

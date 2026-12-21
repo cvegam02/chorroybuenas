@@ -16,23 +16,23 @@
   min-height: 40px;
   padding: 0 16px;
   border-radius: var(--radius-full);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-dark);
   background: var(--color-bg-surface);
   font-family: inherit;
   font-weight: 600;
   font-size: 0.875rem;
-  color: var(--color-text-muted);
+  color: var(--color-text-main);
   cursor: pointer;
 }
 
 .admin-period__option:hover {
-  border-color: var(--color-primary-lighter);
+  border-color: var(--color-primary);
 }
 
 .admin-period__option--active,
 .admin-period__option--active:hover {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
   color: var(--color-text-inverted);
 }
 
@@ -66,7 +66,7 @@
   padding: 0 20px;
   border-radius: var(--radius-full);
   border: 0;
-  background: var(--color-primary);
+  background: var(--color-primary-dark);
   font-family: inherit;
   font-weight: 700;
   color: var(--color-text-inverted);

@@ -17,16 +17,17 @@
   align-items: center;
   gap: 8px;
   padding: 26px 22px;
-  border: 1px solid var(--color-primary-lightest);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-bg-surface);
   color: var(--color-text-main);
   text-align: center;
+  box-shadow: var(--shadow-sm);
 }
 
 .token-pack--highlighted {
-  border: 2px solid var(--color-primary);
-  box-shadow: var(--shadow-lg);
+  border: var(--border-ink);
+  box-shadow: var(--shadow-hard);
 }
 
 .token-pack__popular {
@@ -35,7 +36,7 @@
   left: 50%;
   padding: 4px 14px;
   border-radius: var(--radius-full);
-  background: var(--color-primary);
+  background: var(--color-primary-dark);
   color: var(--color-text-inverted);
   font-size: 13px;
   font-weight: 700;
@@ -51,8 +52,9 @@
 
 .token-pack__tokens {
   font-size: 42px;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1;
+  letter-spacing: -0.03em;
 }
 
 .token-pack__unit {
@@ -125,22 +127,32 @@
   align-self: stretch;
   margin-top: auto;
   padding: 12px 18px;
-  border: 2px solid var(--color-primary);
+  border: 1px solid var(--color-border-dark);
   border-radius: var(--radius-full);
-  background: var(--color-bg-subtle);
-  color: var(--color-primary-dark);
+  background: var(--color-bg-surface);
+  color: var(--color-text-main);
   font: inherit;
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 800;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
 }
 
-.token-pack--highlighted .token-pack__action,
 .token-pack__action:hover:not(:disabled) {
-  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+/* El paquete recomendado lleva el botón principal (FEAT-68, US R18) */
+.token-pack--highlighted .token-pack__action {
+  border-color: var(--color-primary-dark);
+  background: var(--color-primary-dark);
   color: var(--color-text-inverted);
+}
+
+.token-pack--highlighted .token-pack__action:hover:not(:disabled) {
+  border-color: var(--color-text-main);
+  background: var(--color-text-main);
 }
 
 .token-pack__action:disabled {
@@ -151,4 +163,10 @@
 .token-pack__action:focus-visible {
   outline: 3px solid var(--color-primary-dark);
   outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .token-pack--highlighted {
+    box-shadow: 5px 5px 0 var(--color-text-main);
+  }
 }

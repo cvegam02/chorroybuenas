@@ -33,18 +33,19 @@
   justify-content: center;
   gap: 10px;
   padding: 12px 18px;
-  border: 2px solid var(--color-primary-lighter);
+  border: 1px solid var(--color-border-dark);
   border-radius: var(--radius-full);
   background: var(--color-bg-surface);
   color: var(--color-text-main);
   font: inherit;
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 800;
   cursor: pointer;
+  min-height: 50px;
 }
 
 .auth-google:hover:not(:disabled) {
-  background: var(--color-bg-subtle);
+  border-color: var(--color-primary);
 }
 
 .auth-google:disabled,
@@ -64,7 +65,7 @@
 .auth-divider span {
   flex: 1 1 auto;
   height: 1px;
-  background: var(--color-primary-lightest);
+  background: var(--color-border);
 }
 
 .auth-gift {

@@ -1,4 +1,5 @@
-/* C3 Vista previa, rediseño (FEAT-34, US A5). La hoja de cada tablero está en BoardThumbnail.css. */
+/* C3 Vista previa (FEAT-34, US A5; look del rediseño y celular en FEAT-68, US R14: dos columnas y «Descargar PDF»
+   pegado abajo). La hoja de cada tablero está en BoardThumbnail.css. */
 
 .board-preview {
   background: var(--color-bg-base);
@@ -26,10 +27,12 @@
 }
 
 .board-preview__title {
-  margin: 0 0 8px;
+  margin: 0 0 12px;
   font-family: var(--font-display);
-  font-size: 26px;
-  line-height: 1.2;
+  font-size: clamp(1.875rem, 4vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
   color: var(--color-text-main);
 }
 
@@ -48,19 +51,20 @@
   padding: 5px 12px;
   border: 1px solid transparent;
   border-radius: var(--radius-full);
-  background: var(--color-primary-lightest);
-  color: var(--color-primary-dark);
+  background: var(--color-card-cream);
+  color: var(--color-text-main);
 }
 
 .board-preview__pill--plain {
-  border-color: var(--color-primary-lightest);
-  background: var(--color-bg-surface);
+  border-color: var(--color-border-dark);
+  background: transparent;
   color: var(--color-text-muted);
 }
 
 .board-preview__actions {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
 }
 
@@ -72,32 +76,36 @@
   border: 2px solid transparent;
   border-radius: var(--radius-full);
   font: inherit;
+  min-height: 44px;
   font-size: 16px;
   font-weight: 700;
   cursor: pointer;
 }
 
 .board-preview__button--primary {
+  min-height: 52px;
   padding: 13px 26px;
-  background: var(--color-primary);
+  background: var(--color-primary-dark);
   color: var(--color-text-inverted);
   font-size: 17px;
-  box-shadow: var(--shadow-md);
+  font-weight: 800;
 }
 
 .board-preview__button--primary:hover {
-  background: var(--color-primary-dark);
+  background: var(--color-text-main);
 }
 
 .board-preview__button--secondary {
-  padding: 11px 20px;
-  border-color: var(--color-primary-lighter);
+  padding: 10px 20px;
+  border-width: 1px;
+  border-color: var(--color-border-dark);
   background: var(--color-bg-surface);
-  color: var(--color-primary-dark);
+  color: var(--color-text-main);
 }
 
 .board-preview__button--secondary:hover {
-  background: var(--color-bg-subtle);
+  border-color: var(--color-primary);
+  background: var(--color-bg-surface);
 }
 
 .board-preview__button--ghost {
@@ -129,8 +137,8 @@
 
 .board-preview__boards {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
   align-items: start;
 }
 
@@ -146,17 +154,17 @@
   max-width: 300px;
   min-height: 200px;
   margin: 0 auto;
-  padding: 20px;
-  border: 2px dashed var(--color-primary-lighter);
+  padding: 16px 12px;
+  border: 2px dashed var(--color-border-dark);
   border-radius: var(--radius-sm);
-  background: var(--color-bg-subtle);
+  background: var(--color-card-cream);
   text-align: center;
   box-sizing: border-box;
 }
 
 .board-preview__deck-cards {
   display: grid;
-  grid-template-columns: repeat(4, 34px);
+  grid-template-columns: repeat(4, minmax(0, 34px));
   gap: 4px;
 }
 
@@ -171,6 +179,27 @@
 
 .board-preview__deck-title {
   font-size: 16px;
+  font-weight: 800;
+}
+
+/* «Descargar PDF» de abajo: solo en celular, pegado a la pantalla. */
+.board-preview__download-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  margin: -14px -16px -48px;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg-base);
+  box-shadow: 0 -6px 16px color-mix(in srgb, var(--color-text-main) 8%, transparent);
+}
+
+.board-preview__download-bar .board-preview__button {
+  width: 100%;
+}
+
+.board-preview__download--top {
+  display: none;
 }
 
 .board-preview__deck-text {
@@ -185,19 +214,50 @@
   color: var(--color-text-muted);
 }
 
-@media (min-width: 600px) {
-  .board-preview__boards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+/* En celular cada tablero mide media pantalla: título más chico y lupa más pequeña para que no se encimen.
+   Toda la hoja abre el tablero en grande, así que la lupa puede ser chica. */
+@media (max-width: 768px) {
+  .board-preview .board-thumbnail__sheet {
+    padding: 8px;
   }
 
-  .board-preview__actions {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
+  .board-preview .board-thumbnail__title {
+    gap: 4px;
+    margin-bottom: 6px;
+    padding-right: 26px;
+  }
+
+  .board-preview .board-thumbnail__name {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .board-preview .board-thumbnail__zoom {
+    top: 4px;
+    right: 4px;
+    width: 28px;
+    height: 28px;
+    font-size: 13px;
+  }
+
+  .board-preview .board-thumbnail__grid {
+    gap: 3px;
   }
 }
 
 @media (min-width: 769px) {
+  .board-preview__download-bar {
+    display: none;
+  }
+
+  .board-preview__download--top {
+    display: inline-flex;
+  }
+
+  .board-preview__boards {
+    gap: 20px;
+  }
+
   .board-preview__inner {
     padding: 36px 24px 56px;
   }
@@ -207,10 +267,6 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-  }
-
-  .board-preview__title {
-    font-size: 34px;
   }
 
   .board-preview__deck {

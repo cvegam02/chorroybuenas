@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { FaRegWindowClose } from 'react-icons/fa';
+import { FaDownload, FaRegWindowClose } from 'react-icons/fa';
 import { useAuth } from '../../contexts/AuthContext';
 import { useSetContext } from '../../contexts/SetContext';
 import { useCards } from '../../hooks/useCards';
@@ -393,6 +393,21 @@ export const SetView = () => {
                 background={boardBackground}
               />
             )}
+          </div>
+        )}
+
+        {/* En celular, con la lotería lista, «Descargar PDF» queda pegado abajo (FEAT-68, US R17) */}
+        {isLoaded && viewState.kind === 'ready' && (
+          <div className="set-view__download-bar">
+            <button
+              type="button"
+              className="set-button set-button--primary set-button--large"
+              onClick={handleDownloadPDF}
+              disabled={isGeneratingPDF}
+            >
+              <FaDownload aria-hidden="true" />
+              {t('setView.downloadPDF')}
+            </button>
           </div>
         )}
 

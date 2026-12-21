@@ -1,0 +1,101 @@
+/* Inicio rediseñado (FEAT-68, US R2): lo que comparten sus secciones. Componentes base en src/index.css. */
+
+.home {
+  font-size: 1.125rem;
+}
+
+.home h1,
+.home h2,
+.home h3 {
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+.home-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.home-section {
+  padding: 120px 0;
+}
+
+.home-section--flush {
+  padding-top: 0;
+}
+
+.home-heading {
+  max-width: 760px;
+  margin-bottom: 56px;
+  font-size: clamp(2rem, 8.5vw + 0.25rem, 4.75rem);
+}
+
+/* Bloque de color de lado a lado, con esquinas redondas. */
+.home-band {
+  margin: 0 16px;
+  padding: 110px 24px;
+  border-radius: var(--radius-2xl);
+}
+
+.home-band__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.home-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.reveal {
+  transition:
+    opacity 0.8s ease,
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.reveal--pending {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+@media (max-width: 900px) {
+  .home-section {
+    padding: 80px 0;
+  }
+
+  .home-band {
+    margin: 0 8px;
+    padding: 70px 20px;
+  }
+
+  .home-band__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-wrap {
+    padding: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home *,
+  .home *::before,
+  .home *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

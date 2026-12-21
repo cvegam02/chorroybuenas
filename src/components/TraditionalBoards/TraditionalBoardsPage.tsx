@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FaPlus, FaRandom, FaRegSquare } from 'react-icons/fa';
@@ -13,11 +13,14 @@ import { TraditionalGameBar } from './TraditionalGameBar';
 import { TraditionalHeroArt } from './TraditionalHeroArt';
 import { TraditionalSeoContent } from './TraditionalSeoContent';
 import { TraditionalTransferBanner } from './TraditionalTransferBanner';
+import { revealOnScroll } from '../LandingPage/homeMotion';
 import { TRADITIONAL_PATH } from '../../hooks/useTraditionalStore';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useTraditionalBoards } from '../../hooks/useTraditionalBoards';
 import { TRADITIONAL_MAX_BOARDS, duplicateBoardNumbers, hasPlacedCards } from '../../utils/traditionalBoards';
-import '../LandingPage/PageHero.css';
+import '../LandingPage/LandingPage.css';
+import '../LandingPage/LandingHome.css';
+import '../LandingPage/LandingAboutFaq.css';
 import './TraditionalBoardsPage.css';
 
 /**
@@ -27,6 +30,13 @@ import './TraditionalBoardsPage.css';
  */
 export const TraditionalBoardsPage = () => {
   const { t } = useTranslation();
+  const rootRef = useRef<HTMLElement>(null);
+
+  // Las preguntas de abajo entran al aparecer, como en las otras páginas (FEAT-68, US R10).
+  useEffect(() => {
+    const root = rootRef.current;
+    return root ? revealOnScroll(root) : undefined;
+  }, []);
   const {
     gridSize,
     boards,
@@ -78,18 +88,18 @@ export const TraditionalBoardsPage = () => {
   };
 
   return (
-    <main className="landing-page traditional-boards">
-      <section className="page-hero">
-        <div className="page-hero__inner">
-          <div className="page-hero__content">
-            <h1 className="page-hero__title">{t('traditional.hero.title')}</h1>
-            <p className="page-hero__description">{t('traditional.hero.description')}</p>
+    <main className="landing-page home traditional-boards" ref={rootRef}>
+      <div className="home-wrap">
+        <header className="traditional-boards__hero">
+          <div>
+            <h1 className="traditional-boards__title">{t('traditional.hero.title')}</h1>
+            <p className="traditional-boards__lead">{t('traditional.hero.description')}</p>
           </div>
-          <div className="page-hero__media">
+          <div className="traditional-boards__hero-media">
             <TraditionalHeroArt />
           </div>
-        </div>
-      </section>
+        </header>
+      </div>
 
       <section className="traditional-boards__body">
         {status !== 'ready' ? (

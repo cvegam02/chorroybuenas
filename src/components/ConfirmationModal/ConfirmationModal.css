@@ -34,16 +34,18 @@
   justify-content: space-between;
   gap: 12px;
   padding: 16px 20px;
-  border-bottom: 1px solid var(--color-primary-lightest);
+  border-bottom: 1px solid var(--color-border);
   background: var(--color-bg-base);
 }
 
 .pdf-done__heading {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 21px;
+  font-size: 1.375rem;
   line-height: 1.2;
   color: var(--color-text-main);
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
 
 .pdf-done__close {
@@ -53,17 +55,18 @@
   justify-content: center;
   width: 38px;
   height: 38px;
-  border: none;
+  border: 1px solid var(--color-border-dark);
   border-radius: var(--radius-full);
-  background: var(--color-bg-subtle);
-  color: var(--color-text-muted);
+  background: var(--color-bg-surface);
+  color: var(--color-text-main);
   font-size: 16px;
   cursor: pointer;
 }
 
 .pdf-done__close:hover {
-  background: var(--color-primary-lightest);
+  background: var(--color-bg-surface);
   color: var(--color-text-main);
+  border-color: var(--color-primary);
 }
 
 .pdf-done__body {
@@ -108,6 +111,8 @@
   font-size: 24px;
   line-height: 1.2;
   color: var(--color-text-main);
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
 
 /* Consejos */
@@ -148,7 +153,7 @@
   width: 36px;
   height: 36px;
   border-radius: var(--radius-sm);
-  background: var(--color-primary-lightest);
+  background: var(--color-card-cream);
   color: var(--color-primary-dark);
   font-size: 16px;
 }
@@ -160,9 +165,8 @@
   flex-direction: column;
   gap: 10px;
   padding: 14px 16px;
-  border: 1px solid var(--color-primary-lightest);
   border-radius: var(--radius-md);
-  background: var(--color-bg-subtle);
+  background: var(--color-card-cream);
 }
 
 .pdf-done__save-title {
@@ -193,7 +197,7 @@
   justify-content: center;
   min-height: 46px;
   padding: 0 20px;
-  border: 2px solid transparent;
+  border: 1px solid transparent;
   border-radius: var(--radius-full);
   font: inherit;
   font-size: 16px;
@@ -204,23 +208,24 @@
 }
 
 .pdf-done__button--primary {
-  background: var(--color-primary);
+  background: var(--color-primary-dark);
   color: var(--color-text-inverted);
-  box-shadow: var(--shadow-md);
+  font-weight: 800;
 }
 
 .pdf-done__button--primary:hover {
-  background: var(--color-primary-dark);
+  background: var(--color-text-main);
 }
 
 .pdf-done__button--secondary {
-  border-color: var(--color-primary-lighter);
+  border-color: var(--color-border-dark);
   background: var(--color-bg-surface);
-  color: var(--color-primary-dark);
+  color: var(--color-text-main);
 }
 
 .pdf-done__button--secondary:hover {
-  background: var(--color-bg-subtle);
+  background: var(--color-bg-surface);
+  border-color: var(--color-primary);
 }
 
 .pdf-done__warning {

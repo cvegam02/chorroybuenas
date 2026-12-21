@@ -1,165 +1,268 @@
-/* P4 ¿Qué es la lotería? (FEAT-33, US A6). El héroe, los encabezados, la fila de cartas y la llamada
-   final vienen de LandingPage. */
+/* ¿Qué es la lotería? (P4), rediseñada en FEAT-68 (US R5) con el estilo de inicio y algo de movimiento
+   (decisión 20). Lo común está en LandingHome.css; sin movimiento, todo se ve en su estado final. */
 
-/* Abanico de cuatro cartas en el héroe */
+.about-loteria__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+  padding: 64px 0 20px;
+}
 
+.home .about-loteria__title {
+  font-size: clamp(2.25rem, 7.5vw + 0.25rem, 4.75rem);
+  text-wrap: balance;
+}
+
+.about-loteria__lead {
+  max-width: 520px;
+  margin: 24px 0 0;
+  font-size: 1.1875rem;
+}
+
+/* Abanico de cuatro cartas: se abre al cargar. */
 .about-loteria__fan {
   position: relative;
-  width: 100%;
-  height: 230px;
+  height: 380px;
 }
 
 .about-loteria__fan-card {
   position: absolute;
-  top: 14px;
+  bottom: 0;
   left: 50%;
-  width: 120px;
-  height: 180px;
-  margin-left: -60px;
-  border-radius: var(--radius-sm);
-  box-shadow: 0 12px 26px color-mix(in srgb, var(--color-text-main) 40%, transparent);
+  width: 180px;
+  height: auto;
+  margin-left: -90px;
+  border: var(--border-ink);
+  border-radius: 12px;
+  box-shadow: 6px 6px 0 var(--color-text-main);
+  transform-origin: 50% 120%;
+  animation: about-fan-open 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .about-loteria__fan-card:nth-child(1) {
-  transform: translateX(-112px) translateY(16px) rotate(-14deg);
+  --fan-to: translateX(-120px) rotate(-18deg);
+  transform: var(--fan-to);
 }
 
 .about-loteria__fan-card:nth-child(2) {
-  transform: translateX(-38px) rotate(-5deg);
+  --fan-to: translateX(-40px) rotate(-6deg);
+  transform: var(--fan-to);
+  animation-delay: 0.08s;
 }
 
 .about-loteria__fan-card:nth-child(3) {
-  transform: translateX(38px) rotate(5deg);
+  --fan-to: translateX(40px) rotate(6deg);
+  transform: var(--fan-to);
+  animation-delay: 0.16s;
 }
 
 .about-loteria__fan-card:nth-child(4) {
-  transform: translateX(112px) translateY(16px) rotate(14deg);
+  --fan-to: translateX(120px) rotate(18deg);
+  transform: var(--fan-to);
+  animation-delay: 0.24s;
 }
 
-/* Datos rápidos */
+@keyframes about-fan-open {
+  from {
+    transform: translateY(30px) rotate(0deg);
+    opacity: 0;
+  }
 
+  30% {
+    opacity: 1;
+  }
+}
+
+/* Los cuatro datos como cartitas de lotería: el número en la ilustración y el texto donde va el nombre. */
 .about-loteria__stats {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
 
 .about-loteria__stat {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 20px 16px;
-  border-radius: var(--radius-lg);
-  background: var(--color-bg-surface);
+  padding: 10px 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-paper-cream);
   box-shadow: var(--shadow-md);
-  text-align: center;
+  rotate: -2deg;
+}
+
+.about-loteria__stat:nth-child(even) {
+  rotate: 2deg;
 }
 
 .about-loteria__stat-value {
-  color: var(--color-primary-dark);
+  display: grid;
+  place-items: center;
+  height: 210px;
+  border-radius: 6px;
+  background: var(--stat-color, var(--color-primary-lightest));
   font-family: 'ArvoCarta', serif;
-  font-size: 44px;
+  font-size: clamp(3.25rem, 6vw, 4.5rem);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1;
+}
+
+/* Arvo no trae el ∞: va en la letra del sitio, a su mismo peso visual. */
+.about-loteria__stat:nth-child(4) .about-loteria__stat-value {
+  font-family: inherit;
+  font-size: clamp(4.5rem, 8vw, 6rem);
+  font-weight: 800;
+}
+
+.about-loteria__stat:nth-child(2) {
+  --stat-color: var(--color-secondary-light);
+}
+
+.about-loteria__stat:nth-child(3) {
+  --stat-color: var(--color-accent-light);
+}
+
+.about-loteria__stat:nth-child(4) {
+  --stat-color: var(--color-card-lilac);
 }
 
 .about-loteria__stat-label {
-  color: var(--color-text-muted);
-  font-size: 15px;
+  padding: 12px 4px 0;
+  font-family: 'ArvoCarta', serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  text-align: center;
+  text-transform: uppercase;
 }
 
-/* Historia: línea del tiempo */
+/* Historia: banda crema, la línea del tiempo a la izquierda y la hoja de lotería a la derecha. */
+.about-loteria__history-band {
+  background: var(--color-card-cream);
+}
 
 .about-loteria__history {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: start;
 }
 
-.about-loteria__history-text {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-}
-
-.about-loteria__intro {
-  margin: 8px 0 0;
-  color: var(--color-text-muted);
-  font-size: 18px;
-  line-height: 1.5;
+.home .about-loteria__band-title {
+  margin-bottom: 0;
 }
 
 .about-loteria__timeline {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  padding: 0;
+  position: relative;
+  display: grid;
+  gap: 28px;
+  margin: 40px 0 0;
+  padding: 0 0 0 34px;
   list-style: none;
 }
 
-/* Cada etapa lleva su punto y la línea que baja a la siguiente. */
+/* La línea: se dibuja de arriba abajo al aparecer. */
+.about-loteria__timeline::before {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 8px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--color-text-main);
+  transform-origin: top;
+  content: '';
+}
+
 .about-loteria__stage {
   position: relative;
-  padding: 0 0 24px 38px;
 }
 
 .about-loteria__stage::before {
   position: absolute;
-  top: 2px;
-  left: 0;
-  box-sizing: border-box;
-  width: 22px;
-  height: 22px;
-  border: 4px solid var(--color-primary);
-  border-radius: var(--radius-full);
-  background: var(--color-bg-surface);
+  top: 4px;
+  left: -34px;
+  width: 19px;
+  height: 19px;
+  border: 2px solid var(--color-text-main);
+  border-radius: 50%;
+  background: var(--stage-color, var(--color-primary));
   content: '';
 }
 
-.about-loteria__stage::after {
-  position: absolute;
-  top: 26px;
-  bottom: 0;
-  left: 10px;
-  width: 2px;
-  background: var(--color-primary-lighter);
-  content: '';
+.about-loteria__stage:nth-child(2) {
+  --stage-color: var(--color-secondary);
 }
 
-.about-loteria__stage:last-child {
-  padding-bottom: 0;
+.about-loteria__stage:nth-child(3) {
+  --stage-color: var(--color-accent);
 }
 
-.about-loteria__stage:last-child::after {
-  content: none;
+.about-loteria__stage:nth-child(4) {
+  --stage-color: var(--color-card-pink);
 }
 
-.about-loteria__stage-title {
-  margin: 0 0 4px;
-  color: var(--color-text-main);
-  font-size: 20px;
+.home .about-loteria__stage-title {
+  font-size: 1.375rem;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
 }
 
 .about-loteria__stage-text {
-  margin: 0;
+  margin: 8px 0 0;
   color: var(--color-text-muted);
-  font-size: 16px;
-  line-height: 1.6;
 }
 
-/* Hoja de lotería dibujada: «LOTERÍA» entre dos líneas y nueve cartas */
+.about-loteria__timeline:not(.reveal--pending)::before {
+  animation: about-line-draw 1.6s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both;
+}
 
+.about-loteria__timeline:not(.reveal--pending) .about-loteria__stage::before {
+  animation: about-dot-pop 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.about-loteria__timeline:not(.reveal--pending) .about-loteria__stage:nth-child(1)::before {
+  animation-delay: 0.2s;
+}
+
+.about-loteria__timeline:not(.reveal--pending) .about-loteria__stage:nth-child(2)::before {
+  animation-delay: 0.6s;
+}
+
+.about-loteria__timeline:not(.reveal--pending) .about-loteria__stage:nth-child(3)::before {
+  animation-delay: 1s;
+}
+
+.about-loteria__timeline:not(.reveal--pending) .about-loteria__stage:nth-child(4)::before {
+  animation-delay: 1.4s;
+}
+
+@keyframes about-line-draw {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes about-dot-pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+/* Hoja de lotería dibujada: «LOTERÍA» entre dos líneas y nueve cartas; la diagonal se llena de frijoles. */
 .about-loteria__sheet {
   align-self: center;
-  width: 100%;
-  max-width: 360px;
-  padding: 16px;
-  border: 1px solid color-mix(in srgb, var(--color-text-main) 25%, transparent);
-  border-radius: 10px;
+  justify-self: center;
+  width: min(100%, 380px);
+  padding: 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
   background: var(--color-paper-cream);
-  box-shadow: var(--shadow-lg);
-  transform: rotate(2deg);
+  box-shadow: var(--shadow-float);
+  rotate: 2deg;
 }
 
 .about-loteria__sheet-title {
@@ -167,9 +270,8 @@
   align-items: center;
   gap: 10px;
   margin: 0 0 12px;
-  color: var(--color-text-main);
   font-family: 'ArvoCarta', serif;
-  font-size: 22px;
+  font-size: 1.375rem;
   font-weight: 700;
   letter-spacing: 0.08em;
 }
@@ -191,6 +293,10 @@
   list-style: none;
 }
 
+.about-loteria__sheet-cell {
+  position: relative;
+}
+
 .about-loteria__sheet-card {
   display: block;
   width: 100%;
@@ -198,53 +304,122 @@
   border-radius: 4px;
 }
 
-/* Más que un juego, una tradición */
+.about-loteria__bean {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  width: 34%;
+  height: 17%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 35% 35%, var(--color-bean-light), var(--color-bean-dark));
+  box-shadow:
+    0 0 0 2px var(--color-paper-cream),
+    0 3px 4px color-mix(in srgb, var(--color-card-ink) 45%, transparent);
+  transform: translate(-50%, -50%) rotate(-25deg);
+}
 
+.about-loteria__sheet:not(.reveal--pending) .about-loteria__bean {
+  animation: about-bean-drop 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.about-loteria__sheet-cell:nth-child(1) .about-loteria__bean {
+  animation-delay: 0.6s;
+}
+
+.about-loteria__sheet-cell:nth-child(5) .about-loteria__bean {
+  animation-delay: 1.1s;
+}
+
+.about-loteria__sheet-cell:nth-child(9) .about-loteria__bean {
+  animation-delay: 1.6s;
+}
+
+@keyframes about-bean-drop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -300%) rotate(-25deg) scale(1.3);
+  }
+}
+
+/* Más que un juego: banda café con la frase en grande. */
 .about-loteria__culture {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 32px 24px;
-  border-radius: var(--radius-lg);
+  margin-top: 16px;
   background: var(--color-text-main);
   color: var(--color-primary-lightest);
   text-align: center;
 }
 
-.about-loteria__culture-title {
-  margin: 0;
+.about-loteria__culture-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.home .about-loteria__culture-title {
   color: var(--color-text-inverted);
-  font-size: clamp(26px, 4vw, 36px);
+  font-size: clamp(2.25rem, 7vw, 5rem);
+  text-wrap: balance;
 }
 
 .about-loteria__culture-text {
-  max-width: 760px;
-  margin: 0 auto;
-  color: inherit;
-  font-size: 18px;
+  max-width: 680px;
+  margin: 24px auto 0;
+  font-size: 1.25rem;
   line-height: 1.6;
 }
 
-/* Las 54 cartas */
-
-/* Fila de las doce cartas clásicas. En celular va de orilla a orilla: sale del margen de la sección. */
-.about-loteria__classic-row {
-  margin-right: -16px;
-  margin-left: -16px;
-  padding-right: 16px;
-  padding-left: 16px;
+/* Las 54 cartas: título con su texto al lado, la fila de las doce clásicas y la lista. */
+.about-loteria__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: 16px 56px;
+  align-items: end;
+  margin-bottom: 48px;
 }
 
-.about-loteria__deck {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
+.home .about-loteria__header .home-heading {
+  margin-bottom: 0;
+}
+
+.about-loteria__header-text {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.about-loteria__classic-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 22px 18px;
+  margin: 0 0 56px;
+  padding: 8px 4px 12px;
+  list-style: none;
+}
+
+.about-loteria__classic-row:focus-visible {
+  border-radius: var(--radius-md);
+  outline: 3px solid var(--color-text-main);
+  outline-offset: 4px;
+}
+
+.about-loteria__classic-item:nth-child(odd) {
+  rotate: -2deg;
+}
+
+.about-loteria__classic-item:nth-child(even) {
+  rotate: 2deg;
+}
+
+.about-loteria__classic-card {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: var(--shadow-md);
 }
 
 .about-loteria__deck-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0 24px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -253,12 +428,10 @@
 .about-loteria__deck-card {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: 10px;
   min-width: 0;
-  padding: 8px 10px;
-  border: 1px solid var(--color-primary-lightest);
-  border-radius: var(--radius-sm);
-  background: var(--color-bg-surface);
+  padding: 10px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-text-main) 22%, transparent);
 }
 
 .about-loteria__deck-number,
@@ -268,84 +441,140 @@
 }
 
 .about-loteria__deck-number {
-  flex: 0 0 auto;
-  min-width: 22px;
+  flex: none;
+  min-width: 24px;
   color: var(--color-primary-dark);
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .about-loteria__deck-name {
-  color: var(--color-text-main);
-  font-size: 15px;
+  overflow: hidden;
+  font-size: 0.9375rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-@media (min-width: 600px) {
+.home.about-loteria .home-final__title {
+  font-size: clamp(2.75rem, 7vw, 6rem);
+  text-wrap: balance;
+}
+
+.about-loteria__final-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+@media (max-width: 1080px) {
   .about-loteria__deck-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
-@media (min-width: 769px) {
+@media (max-width: 900px) {
+  .about-loteria__hero,
+  .about-loteria__header,
+  .about-loteria__history {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-loteria__hero {
+    gap: 24px;
+    padding-top: 40px;
+  }
+
   .about-loteria__fan {
-    height: 305px;
+    height: 300px;
   }
 
   .about-loteria__fan-card {
-    top: 20px;
-    width: 170px;
-    height: 255px;
-    margin-left: -85px;
+    width: 140px;
+    margin-left: -70px;
   }
 
   .about-loteria__fan-card:nth-child(1) {
-    transform: translateX(-163px) translateY(20px) rotate(-14deg);
+    --fan-to: translateX(-84px) rotate(-16deg);
   }
 
   .about-loteria__fan-card:nth-child(2) {
-    transform: translateX(-55px) rotate(-5deg);
+    --fan-to: translateX(-28px) rotate(-5deg);
   }
 
   .about-loteria__fan-card:nth-child(3) {
-    transform: translateX(55px) rotate(5deg);
+    --fan-to: translateX(28px) rotate(5deg);
   }
 
   .about-loteria__fan-card:nth-child(4) {
-    transform: translateX(163px) translateY(20px) rotate(14deg);
+    --fan-to: translateX(84px) rotate(16deg);
   }
 
   .about-loteria__stats {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 18px;
   }
 
-  .about-loteria__history {
-    flex-direction: row;
-    align-items: center;
-    gap: 48px;
+  .about-loteria__stat-value {
+    height: 112px;
   }
 
-  .about-loteria__history-text {
-    flex: 1 1 440px;
+  .about-loteria__stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+  }
+
+  .about-loteria__header {
+    margin-bottom: 36px;
   }
 
   .about-loteria__sheet {
-    flex: 0 1 360px;
+    rotate: none;
   }
 
+  /* En celular la fila de cartas se desliza de lado. */
   .about-loteria__classic-row {
-    margin-right: 0;
-    margin-left: 0;
-    padding-right: 4px;
-    padding-left: 4px;
+    grid-template-columns: none;
+    grid-auto-columns: 38%;
+    grid-auto-flow: column;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-bottom: 40px;
+    padding: 8px 8px 20px;
   }
 
-  .about-loteria__culture {
-    padding: 48px 40px;
+  .about-loteria__classic-item {
+    scroll-snap-align: start;
+  }
+
+  .about-loteria__deck-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 16px;
   }
 }
 
-@media (min-width: 993px) {
-  .about-loteria__deck-list {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+@media (max-width: 380px) {
+  .about-loteria__fan {
+    height: 230px;
+  }
+
+  .about-loteria__fan-card {
+    width: 100px;
+    margin-left: -50px;
+  }
+
+  .about-loteria__fan-card:nth-child(1) {
+    --fan-to: translateX(-58px) rotate(-13deg);
+  }
+
+  .about-loteria__fan-card:nth-child(2) {
+    --fan-to: translateX(-19px) rotate(-4deg);
+  }
+
+  .about-loteria__fan-card:nth-child(3) {
+    --fan-to: translateX(19px) rotate(4deg);
+  }
+
+  .about-loteria__fan-card:nth-child(4) {
+    --fan-to: translateX(58px) rotate(13deg);
   }
 }

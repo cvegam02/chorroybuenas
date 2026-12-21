@@ -117,14 +117,20 @@ export const CardEditor = ({
             <p className="deck__subtitle">{t('cardEditor.subtitle')}</p>
           </div>
 
-          <GridModeSelector selectedSize={gridSize} onChange={handleGridSizeChange} t={t} />
+          {/* En celular, «Ajustes» baja después de las cartas: subir fotos va primero (FEAT-68, US R12) */}
+          <section className="deck__settings" aria-labelledby="deck-settings-title">
+            <h2 id="deck-settings-title" className="deck__settings-title">
+              {t('cardEditor.deck.settingsTitle')}
+            </h2>
+            <GridModeSelector selectedSize={gridSize} onChange={handleGridSizeChange} t={t} />
 
-          <CardLabelsSelector selected={cardLabels} onChange={handleCardLabelsChange} />
-          {cardLabelsError && (
-            <p className="deck__labels-error" role="alert">
-              {t('cardEditor.labels.saveError')}
-            </p>
-          )}
+            <CardLabelsSelector selected={cardLabels} onChange={handleCardLabelsChange} />
+            {cardLabelsError && (
+              <p className="deck__labels-error" role="alert">
+                {t('cardEditor.labels.saveError')}
+              </p>
+            )}
+          </section>
 
           <div className="deck__progress">
             <div className="deck__progress-head">

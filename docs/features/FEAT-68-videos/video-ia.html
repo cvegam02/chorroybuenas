@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Video · Cartas con IA</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Arvo;src:url(/src/fonts/Arvo-Bold.ttf);font-weight:700}
+:root{--bg:#fffaf5;--ink:#1c1410;--o:#ea580c;--y:#fcd34d;--lilac:#c4b5fd;--ai:#7c3aed;--line:#eee3d8}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1080px;overflow:hidden;background:var(--lilac);font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink)}
+#v{position:relative;width:1080px;height:1080px;overflow:hidden}
+.abs{position:absolute;left:0;top:0;will-change:transform,opacity}
+.brand{left:56px;top:48px;display:flex;align-items:center;gap:12px;font-weight:800;font-size:30px;letter-spacing:-.03em}
+.brand i{width:30px;height:40px;border-radius:6px;background:var(--o);border:4px solid var(--ink);rotate:-8deg}
+.tag{left:auto;right:56px;top:46px;background:#fff;border-radius:999px;padding:10px 22px;font-weight:800;font-size:26px;color:var(--ai)}
+/* demo */
+.demo{left:315px;top:110px;width:450px;padding:20px;background:#fff;border:3px solid var(--ink);border-radius:36px;box-shadow:12px 12px 0 var(--ink)}
+.dcard{position:relative;width:100%;aspect-ratio:2/3;border-radius:18px;overflow:hidden;perspective:1600px}
+.dcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#ph{filter:blur(0) saturate(1)}
+.creating{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:color-mix(in srgb,#7c3aed 45%,#431407b3);color:#fff;font-size:26px;font-weight:800;text-align:center}
+.creating span{font-size:20px;font-weight:600}
+.spin{width:52px;height:52px;border:6px solid #ffffff59;border-top-color:#fff;border-radius:50%}
+.aitag{position:absolute;top:16px;right:16px;padding:5px 16px;border-radius:999px;background:var(--ai);color:#fff;font-size:22px;font-weight:800}
+.aibtn{margin-top:18px;height:78px;border-radius:999px;background:var(--ai);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:30px}
+.cursor{width:56px;height:56px}
+.spark{width:18px;height:18px;border-radius:50%;background:var(--y)}
+/* tableros */
+.page{left:275px;top:108px;width:530px;height:800px;background:#fdf3e7;border-radius:10px;box-shadow:0 40px 90px #1c141040;padding:30px 34px}
+.page h4{margin:0 0 22px;display:flex;align-items:center;gap:16px;font:700 30px Arvo,serif;justify-content:center}
+.page h4::before,.page h4::after{content:"";flex:1;height:3px;background:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.grid.k{grid-template-columns:repeat(3,1fr);gap:14px;padding:0 6px}
+.cell{position:relative;aspect-ratio:2/3;border-radius:6px;background:#f3e6d4}
+.cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px;box-shadow:0 4px 10px #1c141026}
+.cap{left:540px;top:968px;translate:-50% -50%;display:flex;align-items:center;gap:16px;background:#fff;border-radius:999px;padding:12px 34px 12px 12px;font-weight:800;font-size:40px;letter-spacing:-.03em;white-space:nowrap;box-shadow:0 16px 36px #1c141022}
+.cap b{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--ai);color:#fff;font-size:32px}
+.cap.last b{background:var(--y);color:var(--ink)}
+</style></head><body>
+<div id="v">
+ <div class="abs brand" id="brand"><i></i>chorroybuenas</div>
+ <div class="abs tag" id="tag">✨ Con IA</div>
+ <div class="abs page" id="pageA"><h4>TABLERO 1</h4><div class="grid" id="gA"></div></div>
+ <div class="abs page" id="pageB"><h4>TABLERO 2</h4><div class="grid k" id="gB"></div></div>
+ <div class="abs demo" id="demo">
+  <div class="dcard" id="dcard"><div id="flip" style="position:absolute;inset:0;transform-style:preserve-3d">
+   <img id="ph" src="/media/baraja/fotos/chata.jpg" alt="" style="backface-visibility:hidden">
+   <img id="ia" src="/media/baraja/ia/05-chata.jpg" alt="" style="backface-visibility:hidden;transform:rotateY(180deg)">
+  </div>
+   <div class="creating" id="load"><i class="spin" id="spin"></i>Creando la versión con IA…<span>hasta 1 minuto</span></div>
+   <span class="aitag" id="aitag">✨ IA</span>
+  </div>
+  <div class="aibtn" id="btn">✨ Transformar con IA</div>
+ </div>
+ <svg class="abs cursor" id="cursor" viewBox="0 0 24 24"><path d="M4 2l15 9-7 1.5L8.5 20z" fill="#1c1410" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+ <div id="sparks"></div>
+ <div class="abs cap" id="cap0"><b>1</b>Sube la foto de tu gente</div>
+ <div class="abs cap" id="cap1"><b>2</b>La IA la vuelve carta</div>
+ <div class="abs cap" id="cap2"><b>3</b>Tableros de 4×4</div>
+ <div class="abs cap" id="cap3"><b>4</b>o de 3×3 para niños</div>
+ <div class="abs cap last" id="cap4"><b>★</b>1 token por foto</div>
+</div>
+<script>
+const DUR=18;
+const A=['02-vaquero','01-holandesita','03-abuelos','15-comadres','10-cumpleanera','05-chata','11-parrillero','09-jefita','21-musico','16-gamer','06-hermanitos','04-payasita','07-adelita','14-tio','08-consentida','24-michi'];
+const B=['04-payasita','24-michi','03-abuelos','08-consentida','05-chata','02-vaquero','06-hermanitos','01-holandesita','09-jefita'];
+const fill=(id,list)=>list.forEach(n=>{const c=document.createElement('div');c.className='cell';c.innerHTML=`<img src="/media/baraja/ia/${n}.jpg" alt="">`;document.getElementById(id).appendChild(c)});
+fill('gA',A);fill('gB',B);
+const sp=document.getElementById('sparks');for(let i=0;i<16;i++){const s=document.createElement('div');s.className='abs spark';sp.appendChild(s)}
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),prog=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const lerp=(a,b,k)=>a+(b-a)*k;
+function set(el,{x=0,y=0,s=1,r=0,o=1}={}){el.style.transform=`translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`;el.style.opacity=o}
+function render(t){
+ t=((t%DUR)+DUR)%DUR;
+ const allIn=prog(t,0,.5),allOut=1-prog(t,17.4,17.9);
+ set($('brand'),{o:allIn*allOut});set($('tag'),{o:allIn*allOut});
+ // 1 · la foto y el botón (0–8)
+ const dIn=eo(prog(t,.1,.8)),dOut=eio(prog(t,7.4,8.1));
+ $('demo').style.transformOrigin='50% 40%';
+ set($('demo'),{y:lerp(60,0,dIn)+dOut*-30,s:lerp(1,.6,dOut),o:Math.min(prog(t,.1,.6),1-prog(t,7.6,8.1))});
+ // cursor llega al botón y hace clic en 2.2
+ const cx=lerp(860,560,eio(prog(t,1.0,2.0))),cy=lerp(980,800,eio(prog(t,1.0,2.0)));
+ const click=1-.25*Math.sin(Math.PI*prog(t,2.1,2.4));
+ set($('cursor'),{x:cx,y:cy,s:click,o:Math.min(prog(t,1.0,1.3),1-prog(t,2.8,3.1))});
+ set($('btn'),{s:1-.05*Math.sin(Math.PI*prog(t,2.1,2.4)),o:1-.3*(t>2.3&&t<5.2?1:0)});
+ $('btn').textContent=t>=5.6?'Ver la foto original':'✨ Transformar con IA';
+ const busy=t>=2.35&&t<5.2;
+ $('ph').style.filter=busy?`blur(${3*prog(t,2.35,2.7)*2}px) saturate(.6)`:'none';
+ set($('load'),{o:busy?Math.min(prog(t,2.35,2.6),1-prog(t,4.95,5.2)):0});
+ $('spin').style.transform=`rotate(${t*400}deg)`;
+ const f=eio(prog(t,5.1,5.8));
+ $('flip').style.transform=`rotateY(${f*180}deg)`;
+ set($('aitag'),{s:back(prog(t,5.8,6.2)),o:prog(t,5.8,5.9)});
+ [...sp.children].forEach((s,i)=>{const k=prog(t,5.7,6.6),a=i/16*Math.PI*2,d=eo(k)*360;
+  set(s,{x:540+Math.cos(a)*d-9,y:460+Math.sin(a)*d-9,s:1-k,o:k>0&&k<1?1:0})});
+ // 2 · tablero 4×4 (8–12.6)
+ const aIn=eo(prog(t,7.9,8.5)),aOut=eio(prog(t,12.4,13.0));
+ $('pageA').style.transformOrigin='50% 50%';
+ set($('pageA'),{x:lerp(0,-420,aOut),y:lerp(50,0,aIn),r:lerp(0,-10,aOut),o:Math.min(aIn,1-prog(t,12.7,13.0))});
+ [...$('gA').children].forEach((c,i)=>{const a=8.3+i*.17,k=prog(t,a,a+.45),img=c.firstChild;img.style.opacity=k>0?1:0;
+  img.style.transform=`translateY(${lerp(160,0,back(k))}px) rotate(${lerp(i%2?14:-14,0,eo(k))}deg) scale(${lerp(.6,1,eo(k))})`});
+ // 3 · tablero 3×3 (12.6–17.4)
+ const bIn=eio(prog(t,12.5,13.2));
+ $('pageB').style.transformOrigin='50% 50%';
+ set($('pageB'),{x:lerp(420,0,bIn),r:lerp(10,0,bIn),o:Math.min(prog(t,12.5,12.8),allOut)});
+ [...$('gB').children].forEach((c,i)=>{const a=13.2+i*.16,k=prog(t,a,a+.4),img=c.firstChild;img.style.opacity=k>0?1:0;img.style.transform=`scale(${lerp(.4,1,back(k))})`});
+ const caps=[[0,5.1],[5.1,8.2],[8.2,12.6],[12.6,15.6],[15.6,17.8]];
+ caps.forEach(([a,b],i)=>{const k=i===0?prog(t,.15,.5):prog(t,a,a+.35),o=Math.min(k,1-prog(t,b-.25,b));set($('cap'+i),{y:lerp(30,0,eo(k)),o})});
+}
+window.DUR=DUR;window.render=render;
+window.ready=Promise.all([document.fonts.ready,...[...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))]).then(()=>document.fonts.load('800 40px "Plus Jakarta Sans"'));
+const q=new URLSearchParams(location.search);
+if(q.has('t'))render(+q.get('t'));else{const t0=performance.now();(function loop(){render((performance.now()-t0)/1000);requestAnimationFrame(loop)})()}
+</script></body></html>

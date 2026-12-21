@@ -31,6 +31,8 @@
 .my-loterias__title {
   margin: 0;
   font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
 }
 
 .my-loterias__count {
@@ -47,17 +49,16 @@
   padding: 12px 22px;
   border: none;
   border-radius: var(--radius-full);
-  background: var(--color-primary);
+  background: var(--color-primary-dark);
   color: var(--color-text-inverted);
   font: inherit;
   font-size: 16px;
-  font-weight: 700;
-  box-shadow: var(--shadow-md);
+  font-weight: 800;
   cursor: pointer;
 }
 
 .my-loterias__create:hover:not(:disabled) {
-  background: var(--color-primary-dark);
+  background: var(--color-text-main);
 }
 
 .my-loterias__create:disabled,
@@ -244,10 +245,10 @@
 .loteria-card {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--color-primary-lightest);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-bg-surface);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-sm);
 }
 
 .loteria-card__fan {
@@ -258,7 +259,7 @@
   height: 168px;
   /* La tarjeta no recorta su contenido (el menú «⋮» se sale de ella): el abanico redondea sus esquinas */
   border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
-  background: var(--color-bg-subtle);
+  background: var(--color-card-cream);
   color: var(--color-primary-dark);
   text-decoration: none;
 }
@@ -293,7 +294,7 @@
   align-items: center;
   padding: 3px 10px;
   border-radius: var(--radius-full);
-  background: var(--color-primary);
+  background: var(--color-primary-dark);
   color: var(--color-text-inverted);
   font-size: 12px;
   font-weight: 700;
@@ -301,7 +302,7 @@
 }
 
 .loteria-card__new-photos:hover {
-  background: var(--color-primary-dark);
+  background: var(--color-text-main);
 }
 
 .loteria-card__collective {
@@ -331,6 +332,8 @@
   margin: 0;
   font-size: 19px;
   overflow-wrap: anywhere;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 .loteria-card__meta {
@@ -380,10 +383,10 @@
   flex: 1 1 auto;
   box-sizing: border-box;
   padding: 9px 12px;
-  border: 2px solid var(--color-primary);
+  border: 1px solid var(--color-border-dark);
   border-radius: var(--radius-full);
-  background: var(--color-bg-subtle);
-  color: var(--color-primary-dark);
+  background: var(--color-bg-surface);
+  color: var(--color-text-main);
   font: inherit;
   font-size: 15px;
   font-weight: 700;
@@ -394,18 +397,20 @@
 }
 
 .loteria-card__button:hover {
-  background: var(--color-primary-lightest);
-  color: var(--color-primary-dark);
+  background: var(--color-bg-surface);
+  color: var(--color-text-main);
+  border-color: var(--color-primary);
 }
 
 .loteria-card__button--primary {
-  background: var(--color-primary);
+  background: var(--color-primary-dark);
   color: var(--color-text-inverted);
+  border-color: var(--color-primary-dark);
 }
 
 .loteria-card__button--primary:hover {
-  border-color: var(--color-primary-dark);
-  background: var(--color-primary-dark);
+  border-color: var(--color-text-main);
+  background: var(--color-text-main);
   color: var(--color-text-inverted);
 }
 
@@ -421,7 +426,7 @@
   padding: 0;
   border: none;
   border-radius: var(--radius-full);
-  background: var(--color-primary);
+  background: var(--color-primary-dark);
   color: var(--color-text-inverted);
   font: inherit;
   font-size: 18px;
@@ -430,7 +435,7 @@
 }
 
 .loteria-card__download:hover:not(:disabled) {
-  background: var(--color-primary-dark);
+  background: var(--color-text-main);
 }
 
 .loteria-card__download:disabled {
@@ -449,10 +454,10 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  border: 1px solid var(--color-primary-lightest);
+  border: 1px solid var(--color-border-dark);
   border-radius: var(--radius-full);
   background: var(--color-bg-surface);
-  color: var(--color-text-muted);
+  color: var(--color-text-main);
   font-size: 18px;
   cursor: pointer;
 }
@@ -460,7 +465,7 @@
 .loteria-card__menu-trigger:hover,
 .loteria-card__menu-trigger[aria-expanded='true'] {
   border-color: var(--color-primary);
-  background: var(--color-primary-lightest);
+  background: var(--color-bg-surface);
   color: var(--color-primary-dark);
 }
 
@@ -616,14 +621,17 @@
   .loteria-card {
     flex-direction: row;
     gap: 12px;
-    padding: 12px;
+    padding: 10px;
     border-radius: var(--radius-md);
+    align-items: stretch;
   }
 
   .loteria-card__fan {
-    flex: 0 0 104px;
-    height: 118px;
+    flex: 0 0 92px;
+    height: auto;
     border-radius: 12px;
+    min-height: 120px;
+    overflow: hidden;
   }
 
   .loteria-card__type {
@@ -638,7 +646,7 @@
   /* El «⋮» sube junto al nombre */
   .loteria-card__name {
     padding-right: 34px;
-    font-size: 17px;
+    font-size: 16px;
   }
 
   .loteria-card__meta {
@@ -646,17 +654,47 @@
   }
 
   .loteria-card__status {
-    padding: 3px 9px;
-    font-size: 12px;
+    align-self: center;
+    padding: 3px 8px;
+    font-size: 11.5px;
+    gap: 4px;
   }
 
   .loteria-card__actions {
+    flex-basis: 100%;
     padding-top: 4px;
+    justify-content: flex-end;
+  }
+
+  /* Renglón compacto (FEAT-68, US R16): las etiquetas («Colectiva», estado) van juntas en un renglón */
+  .loteria-card__body {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: center;
+    column-gap: 6px;
+  }
+
+  .loteria-card__name,
+  .loteria-card__meta {
+    flex-basis: 100%;
+  }
+
+  .loteria-card__collective,
+  .loteria-card__new-photos {
+    gap: 4px;
+    padding: 3px 8px;
+    font-size: 11.5px;
   }
 
   .loteria-card__button {
-    padding: 7px 10px;
+    padding: 8px 20px;
     font-size: 14px;
+    flex: 0 0 auto;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .loteria-card__download {
@@ -666,6 +704,7 @@
     padding: 9px 10px;
     font-size: 14px;
     line-height: 1.4;
+    display: none;
   }
 
   .loteria-card__menu {
@@ -681,9 +720,10 @@
     background: transparent;
   }
 
+  /* El abanico llena el alto del renglón; las cartas de los lados quedan recortadas por la orilla (FEAT-68, US R16) */
   .card-fan {
-    --fan-card-width: 46px;
-    --fan-overlap: -16px;
+    --fan-card-width: 76px;
+    --fan-overlap: -46px;
   }
 
   .card-fan__card {

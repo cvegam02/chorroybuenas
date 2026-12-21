@@ -2,6 +2,6 @@
 
 /* El ícono de lo que no borra nada (revolver): naranja en lugar del rojo de eliminar */
 .loteria-dialog__icon.set-confirm__icon--primary {
-  background: var(--color-primary-lightest);
+  background: var(--color-card-cream);
   color: var(--color-primary-dark);
 }

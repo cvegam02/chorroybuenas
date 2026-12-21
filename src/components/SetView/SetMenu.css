@@ -12,10 +12,10 @@
   width: 48px;
   height: 48px;
   padding: 0;
-  border: 1px solid var(--color-primary-lightest);
+  border: 1px solid var(--color-border-dark);
   border-radius: var(--radius-full);
   background: var(--color-bg-surface);
-  color: var(--color-text-muted);
+  color: var(--color-text-main);
   font-size: 18px;
   cursor: pointer;
   transition: background 0.2s, border-color 0.2s;
@@ -23,7 +23,7 @@
 
 .set-menu__trigger:hover,
 .set-menu__trigger[aria-expanded='true'] {
-  border-color: var(--color-primary);
+  border-color: var(--color-primary-dark);
   background: var(--color-primary-lightest);
   color: var(--color-primary-dark);
 }

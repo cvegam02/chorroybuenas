@@ -172,7 +172,7 @@ describe('¿Qué es la lotería? pre-generada (FEAT-33, US A6)', () => {
     expect(html).toContain('El Gallo');
     expect(html).toContain('El Violoncello');
     expect(html).toContain('La Rana');
-    expect(html).toMatch(/<ol class="about-loteria__deck-list"/);
+    expect(html).toMatch(/<ol class="about-loteria__deck-list[ "]/);
   });
 
   it('muestra las cartas clásicas con su nombre en el texto alternativo', async () => {

@@ -44,7 +44,7 @@
 }
 
 .admin-offers__name {
-  font-weight: 700;
+  font-weight: 800;
   font-size: 1rem;
 }
 
@@ -130,6 +130,8 @@
   margin: 0;
   font-size: 1.8rem;
   color: var(--color-text-main);
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
 
 .admin-offer__part {

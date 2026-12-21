@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Video · Crea gratis</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Arvo;src:url(/src/fonts/Arvo-Bold.ttf);font-weight:700}
+:root{--bg:#fffaf5;--ink:#1c1410;--muted:#6f625a;--o:#ea580c;--o-dk:#c2410c;--o-lt:#ffedd5;--y:#fcd34d;--t:#2dd4bf;--line:#eee3d8}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1080px;overflow:hidden;background:var(--bg);font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink)}
+#v{position:relative;width:1080px;height:1080px;overflow:hidden}
+.abs{position:absolute;left:0;top:0;will-change:transform,opacity}
+/* marca */
+.brand{left:56px;top:48px;display:flex;align-items:center;gap:12px;font-weight:800;font-size:30px;letter-spacing:-.03em}
+.brand i{width:30px;height:40px;border-radius:6px;background:var(--o);border:4px solid var(--ink);rotate:-8deg}
+.gratis{left:auto;right:56px;top:46px;background:var(--y);border-radius:999px;padding:10px 22px;font-weight:800;font-size:26px}
+/* subir fotos */
+.drop{left:290px;top:150px;width:500px;height:640px;border:5px dashed #ea580c66;border-radius:40px}
+.drop span{position:absolute;left:50%;top:46%;translate:-50% -50%;width:84px;height:84px;border-radius:50%;background:var(--o-lt);color:var(--o-dk);display:grid;place-items:center;font-size:46px;font-weight:800}
+.pol{width:360px;padding:18px 18px 70px;background:#fff;border-radius:10px;box-shadow:0 30px 60px #1c141033}
+.pol img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.count{left:640px;top:180px;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:12px 20px;font-weight:800;font-size:30px;box-shadow:6px 6px 0 var(--ink);display:flex;gap:10px;align-items:center}
+.count b{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--o-lt);color:var(--o-dk);font-size:24px}
+.count.ok b{background:#dcfce7;color:#16a34a}
+/* carta grande */
+.flip{width:400px;height:600px;perspective:1600px}
+.flip>div{position:absolute;inset:0;transform-style:preserve-3d}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;overflow:hidden;box-shadow:0 40px 80px #1c141044}
+.face img{width:100%;height:100%;object-fit:cover;display:block}
+.face.back{transform:rotateY(180deg)}
+.spark{width:16px;height:16px;border-radius:50%;background:var(--y)}
+/* tablero */
+.page{left:275px;top:108px;width:530px;height:800px;background:#fdf3e7;border-radius:10px;box-shadow:0 40px 90px #1c141038;padding:30px 34px}
+.page h4{margin:0 0 22px;display:flex;align-items:center;gap:16px;font:700 30px Arvo,serif;letter-spacing:.02em;justify-content:center}
+.page h4::before,.page h4::after{content:"";flex:1;height:3px;background:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cell{position:relative;aspect-ratio:2/3;border-radius:6px;background:#f3e6d4}
+.cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px;box-shadow:0 4px 10px #1c141026}
+.bean{position:absolute;left:50%;top:48%;width:46%;aspect-ratio:1.2;margin:-19% 0 0 -23%;border-radius:50% 45% 50% 40%;background:radial-gradient(circle at 32% 28%,#c2873e 0 12%,#7a3b10 45%,#3d1a05 100%);box-shadow:0 8px 10px #000a,inset 0 -3px 4px #0006;opacity:0}
+.ghost{left:275px;top:108px;width:530px;height:800px;background:#fbefdf;border-radius:10px;box-shadow:0 30px 60px #1c141026}
+.pdf{left:720px;top:96px;background:#dc2626;color:#fff;font-weight:800;font-size:30px;border-radius:14px;padding:10px 18px;box-shadow:0 14px 30px #dc262666}
+.dl{left:340px;top:820px;width:400px;height:84px;border-radius:999px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;gap:14px;font-weight:800;font-size:32px}
+.dl i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--ink);font-style:normal;font-size:26px}
+.stamp{left:540px;top:610px;translate:-50% -50%;background:var(--o);color:#fff;font-weight:800;font-size:118px;letter-spacing:-.05em;padding:6px 40px 14px;border-radius:28px;border:6px solid var(--ink);box-shadow:12px 12px 0 var(--ink);white-space:nowrap}
+/* texto */
+.cap{left:540px;top:968px;translate:-50% -50%;display:flex;align-items:center;gap:16px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:12px 34px 12px 12px;font-weight:800;font-size:40px;letter-spacing:-.03em;white-space:nowrap;box-shadow:0 16px 36px #1c141018}
+.cap b{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--o);color:#fff;font-size:32px}
+.cap.last b{background:var(--y);color:var(--ink)}
+</style></head><body>
+<div id="v">
+ <div class="abs brand" id="brand"><i></i>chorroybuenas</div>
+ <div class="abs gratis" id="gratis">Gratis</div>
+ <div class="abs drop" id="drop"><span>↑</span></div>
+ <div class="abs pol" id="p0"><img src="/media/baraja/fotos/payasita.jpg" alt=""></div>
+ <div class="abs pol" id="p1"><img src="/media/baraja/fotos/consentida.jpg" alt=""></div>
+ <div class="abs pol" id="p2"><img src="/media/baraja/fotos/vaquero.jpg" alt=""></div>
+ <div class="abs count" id="count"><b>📸</b><span id="cn">0 fotos</span></div>
+ <div class="abs ghost" id="g1"></div><div class="abs ghost" id="g2"></div>
+ <div class="abs page" id="page"><h4>TABLERO 1</h4><div class="grid" id="grid"></div></div>
+ <div class="abs flip" id="flip"><div id="flipIn"><div class="face"><img src="/media/baraja/fotos/vaquero.jpg" alt=""></div><div class="face back"><img src="/media/baraja/cartas/02-vaquero.jpg" alt=""></div></div></div>
+ <div class="abs pdf" id="pdf">PDF</div>
+ <div class="abs dl" id="dl"><i>↓</i>Descargar PDF</div>
+ <div class="abs stamp" id="stamp">¡Lotería!</div>
+ <div id="sparks"></div>
+ <div class="abs cap" id="cap0"><b>1</b>Sube sus fotos</div>
+ <div class="abs cap" id="cap1"><b>2</b>Se vuelven cartas</div>
+ <div class="abs cap" id="cap2"><b>3</b>Tableros de 4×4 o 3×3</div>
+ <div class="abs cap" id="cap3"><b>4</b>Descarga tu PDF</div>
+ <div class="abs cap" id="cap4"><b>5</b>¡A jugar!</div>
+ <div class="abs cap last" id="cap5"><b>★</b>Gratis y sin registro</div>
+</div>
+<script>
+const DUR=20;
+const board=['02-vaquero','01-holandesita','03-abuelos','15-comadres','10-cumpleanera','05-chata','11-parrillero','09-jefita','21-musico','16-gamer','06-hermanitos','04-payasita','07-adelita','14-tio','08-consentida','24-michi'];
+const grid=document.getElementById('grid');
+board.forEach(n=>{const c=document.createElement('div');c.className='cell';c.innerHTML=`<img src="/media/baraja/cartas/${n}.jpg" alt=""><i class="bean"></i>`;grid.appendChild(c)});
+const sp=document.getElementById('sparks');
+for(let i=0;i<14;i++){const s=document.createElement('div');s.className='abs spark';sp.appendChild(s)}
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const prog=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);                  // ease out
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2; // ease in-out
+const back=x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const lerp=(a,b,k)=>a+(b-a)*k;
+function set(el,{x=0,y=0,s=1,r=0,o=1}={}){el.style.transform=`translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`;el.style.opacity=o}
+// ventana de visibilidad con entrada y salida
+const win=(t,a,b,f=.35)=>Math.min(prog(t,a,a+f),1-prog(t,b-f,b));
+function render(t){
+ t=((t%DUR)+DUR)%DUR;
+ const allIn=prog(t,0,.5), allOut=1-prog(t,19.4,19.9);
+ set($('brand'),{o:allIn*allOut});set($('gratis'),{o:allIn*allOut});
+ // 1 · subir fotos (0–4.4)
+ const s1out=1-prog(t,4.0,4.5);
+ set($('drop'),{o:Math.min(prog(t,.1,.6),1-prog(t,3.6,4.1))+prog(t,19.5,19.95)*1,s:lerp(.96,1,eo(prog(t,.1,.6)))});
+ const pol=[{id:'p0',a:.4,x:250,y:200,r:-11},{id:'p1',a:1.0,x:420,y:190,r:9},{id:'p2',a:1.6,x:345,y:215,r:-2}];
+ pol.forEach((p,i)=>{const k=prog(t,p.a,p.a+.7),e=back(k);
+  let x=p.x,y=lerp(-760,p.y,e),r=lerp(p.r*3,p.r,eo(k)),o=k>0?1:0,s=1;
+  if(i<2){const g=eio(prog(t,3.6,4.3));x=lerp(p.x,p.x+(i?520:-520),g);r+=g*(i?20:-20);o*=1-prog(t,3.9,4.3)}
+  else{const g=eio(prog(t,3.7,4.4));x=lerp(p.x,340,g);y=lerp(p.y,230,g);r=lerp(r,0,g);o*=1-prog(t,4.35,4.45)}
+  set($(p.id),{x,y,r,o,s})});
+ const n=Math.round(lerp(0,24,eio(prog(t,1.3,3.2))));
+ $('cn').textContent=n+(n===1?' foto':' fotos')+(n>=24?' ✓':'');$('count').classList.toggle('ok',n>=24);
+ set($('count'),{x:0,y:lerp(20,0,eo(prog(t,1.2,1.6))),o:Math.min(prog(t,1.2,1.6),s1out)});
+ // 2 · se vuelve carta (4.4–8.2)
+ const f=prog(t,5.0,5.9),fe=eio(f);
+ const toGrid=eio(prog(t,7.2,8.2));
+ // posición final: primera celda del tablero (page left 255+34, top 120+30+22+36 aprox)
+ const c0=grid.firstChild,pg=$('page');
+ const tx=pg.offsetLeft+grid.offsetLeft+c0.offsetLeft,ty=pg.offsetTop+grid.offsetTop+c0.offsetTop;
+ const fx=lerp(340,tx,toGrid),fy=lerp(230,ty,toGrid),fs=lerp(1,c0.offsetWidth/400,toGrid);
+ $('flip').style.transformOrigin='0 0';
+ set($('flip'),{x:fx,y:fy,s:fs*(1+.06*Math.sin(Math.PI*prog(t,5.9,6.4))),o:t>=4.4&&t<8.25?1:0});
+ $('flipIn').style.transform=`rotateY(${fe*180}deg)`;
+ // chispas al voltear
+ [...sp.children].forEach((s,i)=>{const k=prog(t,5.75,6.6),a=i/14*Math.PI*2,d=eo(k)*330;
+  set(s,{x:540+Math.cos(a)*d-8,y:530+Math.sin(a)*d-8,s:1-k,o:k>0&&k<1?1:0})});
+ // 3 · tablero (8.0–12.3)
+ const pageIn=eo(prog(t,7.6,8.2));
+ // 4 · pdf: el tablero se encoge y aparecen hojas (12.3–15.6)
+ const shrink=eio(prog(t,12.2,12.9))*(1-eio(prog(t,15.4,16.0)));
+ const ps=lerp(1,.78,shrink),py=lerp(0,-20,shrink);
+ set($('page'),{x:0,y:lerp(40,0,pageIn)+py,s:ps,o:pageIn*allOut});
+ $('page').style.transformOrigin='50% 40%';
+ [['g1',-9,-70],['g2',9,70]].forEach(([id,r,dx])=>{$(id).style.transformOrigin='50% 40%';set($(id),{x:dx*shrink,y:py,s:ps,r:r*shrink,o:shrink})});
+ [...grid.children].forEach((c,i)=>{const img=c.firstChild;
+  if(i===0){img.style.opacity=t>=8.2?1:0;img.style.transform='none'}
+  else{const a=8.4+i*.17,k=prog(t,a,a+.45);img.style.opacity=k>0?1:0;img.style.transform=`translateY(${lerp(160,0,back(k))}px) rotate(${lerp(i%2?14:-14,0,eo(k))}deg) scale(${lerp(.6,1,eo(k))})`}
+  const bean=c.lastChild,bi=[0,1,2,3].indexOf(i);
+  if(bi>=0){const b=prog(t,16.3+bi*.45,16.65+bi*.45);bean.style.opacity=b>0?1:0;bean.style.transform=`scale(${lerp(2.6,1,back(b))})`}else bean.style.opacity=0});
+ set($('pdf'),{s:back(prog(t,12.8,13.3))*(1-prog(t,15.3,15.6)),r:8,o:prog(t,12.8,12.9)*(1-prog(t,15.3,15.6))});
+ const press=1-.06*Math.sin(Math.PI*prog(t,14.1,14.5));
+ set($('dl'),{y:lerp(40,0,eo(prog(t,13.2,13.7))),s:press,o:Math.min(prog(t,13.2,13.6),1-prog(t,15.2,15.6))});
+ $('dl').lastChild.textContent=t>=14.4?'¡Listo!':'Descargar PDF';$('dl').firstChild.textContent=t>=14.4?'✓':'↓';
+ // 5 · a jugar (15.6–19.4)
+ set($('stamp'),{s:lerp(2.2,1,back(prog(t,18.1,18.5))),r:-7,o:Math.min(prog(t,18.1,18.2),allOut)});
+ // textos
+ const caps=[[0,4.4],[4.4,8.2],[8.2,12.3],[12.3,15.6],[15.6,18.7],[18.7,19.9]];
+ caps.forEach(([a,b],i)=>{const k=i===0?prog(t,.15,.5):prog(t,a,a+.35),o=Math.min(k,1-prog(t,b-.25,b));set($('cap'+i),{y:lerp(30,0,eo(k)),o})});
+}
+window.DUR=DUR;window.render=render;
+window.ready=Promise.all([document.fonts.ready,...[...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))]).then(()=>document.fonts.load('800 40px "Plus Jakarta Sans"'));
+const q=new URLSearchParams(location.search);
+if(q.has('t'))render(+q.get('t'));else{const t0=performance.now();(function loop(){render((performance.now()-t0)/1000);requestAnimationFrame(loop)})()}
+</script></body></html>

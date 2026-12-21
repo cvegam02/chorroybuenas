@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
 import { aiCostAnswerKey } from '../../utils/landingPrices';
-import './LandingFaq.css';
 
 interface LandingFaqProps {
   /** Precio de un token, ya escrito; sin él la respuesta del costo sale sin cifra. */
@@ -17,14 +16,16 @@ export const LandingFaq = ({ aiPrice }: LandingFaqProps) => {
   ];
 
   return (
-    <section className="landing-faq">
-      <h2 className="landing-section__title landing-faq__title">{t('landing.faq.title')}</h2>
-      {questions.map(({ id, answer }, index) => (
-        <details key={id} className="landing-faq__item" open={index === 0}>
-          <summary className="landing-faq__question">{t(`landing.faq.${id}.question`)}</summary>
-          <p className="landing-faq__answer">{answer}</p>
-        </details>
-      ))}
-    </section>
+    <div className="home-faq reveal">
+      <h2 className="home-faq__title">{t('landing.faq.title')}</h2>
+      <div className="home-faq__list">
+        {questions.map(({ id, answer }, index) => (
+          <details key={id} className="home-faq__item" open={index === 0}>
+            <summary className="home-faq__question">{t(`landing.faq.${id}.question`)}</summary>
+            <p className="home-faq__answer">{answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
   );
 };

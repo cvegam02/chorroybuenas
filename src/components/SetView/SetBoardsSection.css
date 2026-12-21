@@ -16,9 +16,9 @@
   align-items: center;
   gap: 28px;
   padding: 28px;
-  border: 2px dashed var(--color-primary-lightest);
+  border: 2px dashed var(--color-border-dark);
   border-radius: var(--radius-lg);
-  background: var(--color-bg-surface);
+  background: var(--color-card-cream);
 }
 
 .set-boards__blanks {

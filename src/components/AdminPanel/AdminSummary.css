@@ -15,8 +15,9 @@
 .admin-summary__title {
   margin: 0;
   font-size: 2rem;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--color-text-main);
+  letter-spacing: -0.03em;
 }
 
 .admin-summary__subtitle {
@@ -181,7 +182,7 @@
   padding: 0 20px;
   border-radius: var(--radius-full);
   border: 0;
-  background: var(--color-primary);
+  background: var(--color-primary-dark);
   font-family: inherit;
   font-weight: 700;
   color: var(--color-text-inverted);

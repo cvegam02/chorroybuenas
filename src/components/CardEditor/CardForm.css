@@ -31,8 +31,8 @@
 .card-form__input {
   width: 100%;
   padding: 12px 14px;
-  border: 2px solid var(--color-primary-lighter);
-  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-md);
   background: var(--color-bg-surface);
   color: var(--color-text-main);
   font: inherit;
@@ -50,7 +50,7 @@
 }
 
 .card-form__input:focus {
-  border-color: var(--color-primary);
+  border-color: var(--color-primary-dark);
   outline: 3px solid var(--color-primary-lightest);
 }
 
@@ -159,27 +159,29 @@
 
 .card-form__button--primary {
   padding: 13px 22px;
-  background: var(--color-primary);
+  background: var(--color-primary-dark);
   color: var(--color-text-inverted);
-  box-shadow: var(--shadow-md);
+  font-weight: 800;
 }
 
 .card-form__button--primary:hover:not(:disabled) {
-  background: var(--color-primary-dark);
+  background: var(--color-text-main);
 }
 
 .card-form__button--primary:disabled {
-  box-shadow: none;
+  opacity: 0.5;
 }
 
 .card-form__button--secondary {
-  border-color: var(--color-primary-lighter);
+  border-color: var(--color-border-dark);
   background: var(--color-bg-surface);
-  color: var(--color-primary-dark);
+  color: var(--color-text-main);
+  border-width: 1px;
 }
 
 .card-form__button--secondary:hover:not(:disabled) {
-  background: var(--color-bg-subtle);
+  background: var(--color-bg-surface);
+  border-color: var(--color-primary);
 }
 
 .card-form__button--ghost {

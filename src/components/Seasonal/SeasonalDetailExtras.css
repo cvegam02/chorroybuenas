@@ -3,35 +3,47 @@
 .seasonal-includes {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  margin-top: 32px;
+  gap: 28px;
+  margin-top: 56px;
 }
 
 .seasonal-includes__title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 30px;
-  font-weight: 700;
-  line-height: 1.2;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
 }
 
 .seasonal-includes__list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 16px;
+  gap: 28px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* Cada punto con una raya de color arriba, como los pasos de las otras páginas. */
 .seasonal-includes__item {
   display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 20px;
-  border: 1px solid var(--color-primary-lightest);
-  border-radius: var(--radius-lg);
-  background: var(--color-bg-surface);
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 6px solid var(--include-color, var(--color-primary));
+}
+
+.seasonal-includes__item:nth-child(2) {
+  --include-color: var(--color-secondary);
+}
+
+.seasonal-includes__item:nth-child(3) {
+  --include-color: var(--color-accent);
+}
+
+.seasonal-includes__item:nth-child(4) {
+  --include-color: var(--color-card-pink);
 }
 
 .seasonal-includes__icon {
@@ -39,53 +51,53 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: var(--color-primary-lightest);
-  color: var(--color-primary-dark);
-  font-size: 22px;
+  align-self: flex-start;
+  width: auto;
+  height: auto;
+  color: var(--color-text-main);
+  font-size: 24px;
 }
 
 .seasonal-includes__name {
   display: block;
-  font-size: 17px;
-  line-height: 1.3;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
 .seasonal-includes__text {
-  margin: 4px 0 0;
+  margin: 6px 0 0;
   color: var(--color-text-muted);
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 15px;
+  line-height: 1.55;
 }
 
 .seasonal-links {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
-  gap: 20px;
-  margin-top: 16px;
+  gap: 28px;
+  margin-top: 56px;
 }
 
 .seasonal-links__block {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 26px 28px;
-  border-radius: var(--radius-lg);
+  padding: 28px 30px;
+  border-radius: 20px;
 }
 
 .seasonal-links__block--play {
-  background: var(--color-bg-subtle);
+  background: var(--color-accent-light);
 }
 
 .seasonal-links__block--photos {
   flex-flow: row wrap;
   align-items: center;
   gap: 18px;
-  padding: 22px 28px;
-  border: 1px solid var(--color-primary-lightest);
-  background: var(--color-bg-surface);
+  padding: 24px 30px;
+  background: var(--color-secondary-light);
 }
 
 .seasonal-links__cards {
@@ -96,7 +108,7 @@
 .seasonal-links__card {
   width: 62px;
   height: 93px;
-  border-radius: 5px;
+  border-radius: 6px;
   box-shadow: var(--shadow-md);
   transform: rotate(-6deg);
 }
@@ -116,27 +128,28 @@
 .seasonal-links__title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1.3;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
 }
 
 .seasonal-links__text {
   margin: 0;
-  color: var(--color-text-muted);
+  color: var(--color-text-main);
   font-size: 15px;
   line-height: 1.55;
 }
 
 .seasonal-links__link {
   align-self: flex-start;
-  color: var(--color-primary-dark);
+  color: var(--color-text-main);
   font-size: 16px;
   font-weight: 700;
 }
 
 .seasonal-links__link:hover {
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
 }
 
 .seasonal-links__link:focus-visible {
@@ -146,22 +159,22 @@
 
 @media (max-width: 768px) {
   .seasonal-includes {
-    gap: 10px;
-    margin-top: 0;
+    gap: 20px;
+    margin-top: 24px;
   }
 
   .seasonal-includes__title {
-    font-size: 18px;
+    font-size: 2rem;
   }
 
   .seasonal-includes__list {
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    gap: 22px 16px;
   }
 
   .seasonal-includes__item {
-    padding: 12px;
-    border-radius: 14px;
+    padding-top: 12px;
+    border-top-width: 5px;
   }
 
   /* En celular las tarjetas van de dos en dos y sin ícono, como en la maqueta. */
@@ -180,13 +193,13 @@
   }
 
   .seasonal-links {
-    gap: 12px;
-    margin-top: 0;
+    gap: 20px;
+    margin-top: 32px;
   }
 
   .seasonal-links__block,
   .seasonal-links__block--photos {
-    padding: 16px;
+    padding: 18px;
   }
 
   .seasonal-links__block--photos {
@@ -209,6 +222,6 @@
   }
 
   .seasonal-links__title {
-    font-size: 18px;
+    font-size: 1.25rem;
   }
 }

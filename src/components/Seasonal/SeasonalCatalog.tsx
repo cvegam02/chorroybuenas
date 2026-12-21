@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { FaCreditCard, FaPrint, FaSearch } from 'react-icons/fa';
+import { FaArrowDown, FaArrowRight } from 'react-icons/fa';
 import { useAuth } from '../../contexts/AuthContext';
 import { SeasonalRepository } from '../../repositories/SeasonalRepository';
 import { TokenPricingRepository } from '../../repositories/TokenPricingRepository';
@@ -13,8 +13,11 @@ import {
   type CatalogSeason,
 } from '../../utils/seasonalCatalog';
 import { FaqSection } from '../Faq/FaqSection';
+import { revealOnScroll } from '../LandingPage/homeMotion';
 import { ThemedCard } from './ThemedCard';
 import '../LandingPage/LandingPage.css';
+import '../LandingPage/LandingHome.css';
+import '../LandingPage/LandingAboutFaq.css';
 import './SeasonalCatalog.css';
 import './SeasonalCatalogPage.css';
 
@@ -26,11 +29,7 @@ interface CatalogData {
 const SKELETON_CARDS = [0, 1, 2];
 const CATALOG_ID = 'catalogo';
 
-const STEPS = [
-  { id: 'choose', Icon: FaSearch },
-  { id: 'buy', Icon: FaCreditCard },
-  { id: 'print', Icon: FaPrint },
-] as const;
+const STEPS = ['choose', 'buy', 'print'] as const;
 
 const FAQ: { id: string; linkTo?: string }[] = [
   { id: 'receive' },
@@ -49,7 +48,7 @@ const HERO_FAN = [
   { file: 'halloween-02.jpg', name: 'El Gato' },
 ] as const;
 
-/** P5 Catálogo «Temáticas» (FEAT-17; rediseñado en FEAT-33, US A3). */
+/** P5 Catálogo «Temáticas» (FEAT-17; rediseñado en FEAT-33, US A3, y en FEAT-68, US R8). */
 export const SeasonalCatalog = () => {
   const { t, i18n } = useTranslation();
   const { user } = useAuth();
@@ -59,6 +58,7 @@ export const SeasonalCatalog = () => {
   const [loadFailed, setLoadFailed] = useState(false);
   const [usdRate, setUsdRate] = useState<number | null>(null);
   const [ownedIds, setOwnedIds] = useState<string[]>([]);
+  const rootRef = useRef<HTMLElement>(null);
 
   const language = i18n.language;
   const showUsd = language?.startsWith('en') ?? false;
@@ -74,6 +74,11 @@ export const SeasonalCatalog = () => {
   useEffect(() => {
     load();
   }, [load]);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    return root ? revealOnScroll(root) : undefined;
+  }, []);
 
   // Si no se puede saber qué compró la cuenta, las tarjetas muestran el precio; el servidor no cobra dos veces.
   useEffect(() => {
@@ -98,6 +103,11 @@ export const SeasonalCatalog = () => {
   }, [showUsd]);
 
   const groups = useMemo(() => (data ? groupCatalog(data.seasons, data.loterias, new Date()) : []), [data]);
+  // Filtro por temática (FEAT-68, decisión 23): null es «Todas». Si la temática elegida ya no está, se ven todas.
+  const [themeFilter, setThemeFilter] = useState<string | null>(null);
+  const visibleGroups = groups.some(({ season }) => season.id === themeFilter)
+    ? groups.filter(({ season }) => season.id === themeFilter)
+    : groups;
 
   const faqItems: FaqItem[] = FAQ.map(({ id, linkTo }) => ({
     question: t(`seasonal.catalog.faq.${id}.q`),
@@ -105,15 +115,19 @@ export const SeasonalCatalog = () => {
     ...(linkTo && { linkLabel: t(`seasonal.catalog.faq.${id}.link`), linkTo }),
   }));
 
-  const renderLoteria = (loteria: CatalogLoteria) => (
+  const renderLoteria = (loteria: CatalogLoteria, themeName: string) => (
     <li key={loteria.id}>
       <ThemedCard
         loteria={loteria}
         isOwned={ownedIds.includes(loteria.id)}
         usdRate={showUsd ? usdRate : null}
+        themeName={themeName}
       />
     </li>
   );
+
+  const seasonName = (season: CatalogSeason) => localizedText(season.name_es, season.name_en, language);
+  const activeFilter = visibleGroups.length === 1 && groups.length > 1 ? visibleGroups[0].season.id : null;
 
   const renderCatalog = () => {
     if (isLoading) {
@@ -153,36 +167,58 @@ export const SeasonalCatalog = () => {
     }
     return (
       <>
-        {groups.map(({ season, loterias }) => (
-          <section key={season.id} className="themed-season" aria-labelledby={`season-${season.id}`}>
-            <h2 id={`season-${season.id}`} className="landing-section__title">
-              {localizedText(season.name_es, season.name_en, language)}
-            </h2>
-            <ul className="themed-season__list">{loterias.map(renderLoteria)}</ul>
-          </section>
-        ))}
+        {groups.length > 1 && (
+          <div className="themed-filter" role="group" aria-label={t('seasonal.catalog.title')}>
+            <button
+              type="button"
+              className="themed-filter__button"
+              aria-pressed={activeFilter === null}
+              onClick={() => setThemeFilter(null)}
+            >
+              {t('seasonal.catalog.filterAll')}
+            </button>
+            {groups.map(({ season }) => (
+              <button
+                key={season.id}
+                type="button"
+                className="themed-filter__button"
+                aria-pressed={activeFilter === season.id}
+                onClick={() => setThemeFilter(season.id)}
+              >
+                {seasonName(season)}
+              </button>
+            ))}
+          </div>
+        )}
+        <ul className="themed-catalog__grid">
+          {visibleGroups.flatMap(({ season, loterias }) =>
+            loterias.map((loteria) => renderLoteria(loteria, seasonName(season))),
+          )}
+        </ul>
         {showUsd && <p className="seasonal-catalog__disclaimer">{t('buyTokens.disclaimerUsd')}</p>}
       </>
     );
   };
 
   return (
-    <main className="landing-page themed-page">
-      <section className="themed-hero">
-        <div className="themed-hero__inner">
-          <div className="themed-hero__content">
+    <main className="landing-page home themed-page" ref={rootRef}>
+      <div className="home-wrap">
+        <header className="themed-hero">
+          <div>
             <h1 className="themed-hero__title">
-              {t('seasonal.catalog.title')},{' '}
-              <span className="themed-hero__title-highlight">{t('seasonal.catalog.heroHighlight')}</span>
+              {t('seasonal.catalog.title')}, <span className="mk">{t('seasonal.catalog.heroHighlight')}</span>
             </h1>
             <p className="themed-hero__description">{t('seasonal.catalog.subtitle')}</p>
             <ul className="themed-hero__tags">
-              <li>{t('seasonal.catalog.tags.letter')}</li>
-              <li>{t('seasonal.catalog.tags.noWatermark')}</li>
-              <li>{t('seasonal.catalog.tags.instant')}</li>
+              <li className="pill">{t('seasonal.catalog.tags.letter')}</li>
+              <li className="pill">{t('seasonal.catalog.tags.noWatermark')}</li>
+              <li className="pill">{t('seasonal.catalog.tags.instant')}</li>
             </ul>
-            <a href={`#${CATALOG_ID}`} className="landing-cta-button themed-hero__cta">
-              {t('seasonal.catalog.viewCatalog')} <span aria-hidden="true">↓</span>
+            <a href={`#${CATALOG_ID}`} className="btn btn--primary">
+              {t('seasonal.catalog.viewCatalog')}{' '}
+              <span className="btn__arrow" aria-hidden="true">
+                <FaArrowDown />
+              </span>
             </a>
           </div>
           <div className="themed-hero__fan">
@@ -197,55 +233,55 @@ export const SeasonalCatalog = () => {
               />
             ))}
           </div>
-        </div>
-      </section>
+        </header>
 
-      <section className="landing-section" aria-labelledby="seasonal-how-title">
-        <div className="landing-section__inner themed-how">
-          <h2 id="seasonal-how-title" className="landing-section__title themed-how__title">
+        <section className="home-section themed-how" aria-labelledby="seasonal-how-title">
+          <h2 id="seasonal-how-title" className="home-heading themed-how__title reveal">
             {t('seasonal.catalog.howTitle')}
           </h2>
           <ol className="themed-how__list">
-            {STEPS.map(({ id, Icon }, index) => (
-              <li key={id} className="themed-how__step">
-                <span className="themed-how__icon">
-                  <Icon aria-hidden="true" />
+            {STEPS.map((id, index) => (
+              <li key={id} className="themed-how__step reveal">
+                <span className="themed-how__number" aria-hidden="true">
+                  {index + 1}
                 </span>
-                <div>
-                  <h3 className="themed-how__step-title">
-                    <span className="themed-how__number">{index + 1}.</span> {t(`seasonal.catalog.steps.${id}.title`)}
-                  </h3>
-                  <p className="themed-how__text">{t(`seasonal.catalog.steps.${id}.text`)}</p>
-                </div>
+                <h3 className="themed-how__step-title">{t(`seasonal.catalog.steps.${id}.title`)}</h3>
+                <p className="themed-how__text">{t(`seasonal.catalog.steps.${id}.text`)}</p>
               </li>
             ))}
           </ol>
+        </section>
+      </div>
+
+      <section id={CATALOG_ID} className="themed-catalog" aria-labelledby="seasonal-catalog-title">
+        <div className="home-wrap themed-catalog__inner">
+          <h2 id="seasonal-catalog-title" className="home-sr-only">
+            {t('seasonal.catalog.title')}
+          </h2>
+          {renderCatalog()}
         </div>
       </section>
 
-      <section id={CATALOG_ID} className="landing-section landing-section--band themed-catalog">
-        <div className="landing-section__inner themed-catalog__inner">{renderCatalog()}</div>
-      </section>
-
-      <section className="landing-section">
-        <div className="landing-section__inner">
-          <div className="themed-custom">
-            <div className="themed-custom__cards" aria-hidden="true">
-              <img className="themed-custom__card" src="/media/inicio/cartas/carta-05.jpg" alt="" width={70} height={105} loading="lazy" />
-              <img className="themed-custom__card" src="/media/inicio/cartas/carta-03.jpg" alt="" width={70} height={105} loading="lazy" />
-            </div>
-            <div className="themed-custom__text">
-              <h2 className="themed-custom__title">{t('seasonal.catalog.custom.title')}</h2>
-              <p className="themed-custom__description">{t('seasonal.catalog.custom.text')}</p>
-            </div>
-            <Link to="/cards" className="themed-card__button themed-custom__button">
-              {t('seasonal.catalog.custom.cta')} <span aria-hidden="true">→</span>
+      <div className="home-wrap">
+        <section className="home-section themed-custom reveal">
+          <div className="themed-custom__cards" aria-hidden="true">
+            <img className="themed-custom__card" src="/media/inicio/cartas/carta-05.jpg" alt="" width={300} height={450} loading="lazy" />
+            <img className="themed-custom__card" src="/media/inicio/cartas/carta-03.jpg" alt="" width={300} height={450} loading="lazy" />
+          </div>
+          <div className="themed-custom__text">
+            <h2 className="themed-custom__title">{t('seasonal.catalog.custom.title')}</h2>
+            <p className="themed-custom__description">{t('seasonal.catalog.custom.text')}</p>
+            <Link to="/cards" className="btn btn--dark">
+              {t('seasonal.catalog.custom.cta')}{' '}
+              <span className="btn__arrow" aria-hidden="true">
+                <FaArrowRight />
+              </span>
             </Link>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <FaqSection title={t('seasonal.catalog.faqTitle')} items={faqItems} />
+        <FaqSection title={t('seasonal.catalog.faqTitle')} items={faqItems} variant="home" />
+      </div>
     </main>
   );
 };

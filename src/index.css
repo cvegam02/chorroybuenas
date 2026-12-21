@@ -1,7 +1,7 @@
 :root {
-  /* Typography - Quicksand en toda la app */
-  --font-display: 'Quicksand', system-ui, sans-serif;
-  --font-body: 'Quicksand', system-ui, sans-serif;
+  /* Typography - Plus Jakarta Sans en toda la app (FEAT-68, decisión 7) */
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
 
   line-height: 1.6;
   font-weight: 500;
@@ -98,6 +98,15 @@
   --radius-md: 16px;
   --radius-lg: 24px;
   --radius-full: 999px;
+  /* Rediseño (FEAT-68): tarjetas grandes y bloques de sección */
+  --radius-xl: 28px;
+  --radius-2xl: 40px;
+
+  /* Rediseño (FEAT-68): sombra de las etiquetas flotantes y sombra dura de los bloques con contorno.
+     El «color tinta» es el café del texto (decisión 13). */
+  --shadow-float: 0 18px 40px -8px rgba(67, 20, 7, 0.18);
+  --shadow-hard: 8px 8px 0 var(--color-text-main);
+  --border-ink: 2px solid var(--color-text-main);
 
   /* Spacing */
   --spacing-xs: 0.25rem;
@@ -163,4 +172,196 @@ button {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 var(--spacing-md);
+}
+/* ==========================================================================
+   Componentes base del rediseño (FEAT-68, US R1). Las pantallas los adoptan
+   en su propio rediseño (decisión 11). Detalle en docs/sistema-diseno.md.
+   ========================================================================== */
+
+/* Botón en píldora: .btn + una variante (--primary, --dark, --light). */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-full);
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-float);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--color-text-main);
+  outline-offset: 3px;
+}
+
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Naranja oscuro con letra blanca: contraste 5.2:1 (decisión 12). */
+.btn--primary {
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+  color: var(--color-text-inverted);
+}
+
+.btn--dark {
+  background: var(--color-text-main);
+  border-color: var(--color-text-main);
+  color: var(--color-text-inverted);
+}
+
+.btn--light {
+  background: var(--color-bg-surface);
+  border-color: var(--color-text-main);
+  color: var(--color-text-main);
+}
+
+.btn--small {
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 0.9375rem;
+}
+
+/* Flecha en círculo al final del botón. */
+.btn__arrow {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--color-bg-surface);
+  color: var(--color-text-main);
+  font-size: 0.8125rem;
+}
+
+/* La flecha es un ícono, no un carácter: así queda al centro con cualquier letra. */
+.btn__arrow svg {
+  display: block;
+}
+
+.btn--light .btn__arrow {
+  background: var(--color-text-main);
+  color: var(--color-text-inverted);
+}
+
+/* Resaltado tipo marcador detrás de una palabra de un título. */
+.mk {
+  position: relative;
+  z-index: 0;
+  white-space: nowrap;
+}
+
+.mk::before {
+  content: '';
+  position: absolute;
+  inset: 0.12em -0.12em 0.02em;
+  z-index: -1;
+  border-radius: 0.18em;
+  background: var(--color-accent);
+  rotate: -1.5deg;
+}
+
+.mk--primary {
+  color: var(--color-text-inverted);
+}
+
+.mk--primary::before {
+  background: var(--color-primary-dark);
+}
+
+/* Etiqueta en píldora con una marca de color: «Gratis · Sin registro». */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 6px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-surface);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.pill__mark {
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-lightest);
+  color: var(--color-primary-dark);
+  font-size: 0.75rem;
+}
+
+/* Etiqueta flotante: tarjetita con ícono, texto y nota. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: var(--color-bg-surface);
+  box-shadow: var(--shadow-float);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.chip__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--color-primary-lightest);
+  color: var(--color-primary-dark);
+}
+
+.chip__note {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chip--float {
+    animation: chip-float 5s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes chip-float {
+  to {
+    translate: 0 -14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn:hover {
+    transition: none;
+    transform: none;
+  }
 }

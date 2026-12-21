@@ -1,106 +1,244 @@
-/* Héroe de la página de inicio (FEAT-32, P1) */
+/* Héroe de inicio (FEAT-68, US R2): el título y la app en un celular que gira al bajar. */
 
-.landing-hero {
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
-  color: var(--color-text-inverted);
+.home-hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 40px;
+  align-items: center;
+  padding: 40px 0 110px;
 }
 
-.landing-hero__inner {
+.home-hero__eyebrow {
+  display: block;
+  margin-bottom: 18px;
+  color: var(--color-primary-dark);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.home .home-hero__title {
+  margin: 0 0 24px;
+  font-size: clamp(3.25rem, 7.4vw, 6.5rem);
+}
+
+.home-hero__description {
+  max-width: 470px;
+  margin: 0 0 32px;
+  color: var(--color-text-muted);
+  font-size: 1.25rem;
+}
+
+.home-hero__actions {
   display: flex;
   flex-wrap: wrap;
+  gap: 12px;
+}
+
+.home-hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.home-hero__facts li::before {
+  content: '●';
+  margin-right: 7px;
+  color: var(--color-primary);
+  font-size: 0.625rem;
+  vertical-align: 2px;
+}
+
+/* El celular y lo que flota alrededor */
+
+.home-hero__stage {
+  --hero-progress: 0;
+  --hero-scroll: 0px;
+  position: relative;
+  height: 640px;
+  perspective: 1400px;
+}
+
+.home-hero__phone {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 310px;
+  height: 636px;
+  margin-left: -155px;
+  padding: 12px;
+  border-radius: 48px;
+  background: var(--color-card-ink);
+  box-shadow: 0 50px 90px -20px rgba(67, 20, 7, 0.4);
+  transform: rotateY(calc(-16deg + var(--hero-progress) * 30deg)) rotateX(calc(8deg - var(--hero-progress) * 8deg))
+    translateY(calc(var(--hero-progress) * 60px));
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.home-hero__screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 38px;
+  background: var(--color-bg-base);
+  font-size: 0.8125rem;
+}
+
+.home-hero__notch {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 96px;
+  height: 26px;
+  margin-left: -48px;
+  border-radius: 20px;
+  background: var(--color-card-ink);
+}
+
+.home-hero__app-bar {
+  display: flex;
   align-items: center;
-  gap: 40px;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 56px 24px;
+  justify-content: space-between;
+  padding: 48px 18px 10px;
 }
 
-.landing-hero__content {
-  flex: 1 1 440px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+.home-hero__app-bar strong {
+  font-size: 1.0625rem;
+  letter-spacing: -0.02em;
 }
 
-.landing-hero__badge {
-  align-self: flex-start;
-  padding: 6px 14px;
-  border: 1px solid color-mix(in srgb, var(--color-text-inverted) 35%, transparent);
+.home-hero__app-bar span {
+  padding: 3px 9px;
   border-radius: var(--radius-full);
-  background: color-mix(in srgb, var(--color-text-inverted) 18%, transparent);
-  font-size: 14px;
+  background: var(--color-secondary-light);
+  font-size: 0.6875rem;
   font-weight: 700;
 }
 
-.landing-hero__title {
-  margin: 0;
-  color: inherit;
-  font-size: clamp(28px, 6vw, 56px);
-  font-weight: 700;
-  line-height: 1.05;
+.home-hero__progress {
+  height: 6px;
+  margin: 0 18px 14px;
+  border-radius: 9px;
+  background: var(--color-primary);
 }
 
-.landing-hero__title-highlight {
-  color: var(--color-accent-light);
+.home-hero__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 0 14px;
 }
 
-.landing-hero__description {
-  max-width: 520px;
-  margin: 0;
-  color: inherit;
-  font-size: 20px;
-  line-height: 1.5;
-}
-
-.landing-hero__actions {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-.landing-hero__note {
-  color: var(--color-primary-lightest);
-  font-size: 14px;
-}
-
-.landing-hero__media {
-  flex: 1 1 420px;
-  display: flex;
-  justify-content: center;
-}
-
-.landing-hero__video {
+.home-hero__grid img {
   display: block;
   width: 100%;
-  max-width: 560px;
-  aspect-ratio: 1;
-  object-fit: contain;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(67, 20, 7, 0.1);
 }
 
-@media (max-width: 768px) {
-  .landing-hero__inner {
-    flex-direction: column;
-    flex-wrap: nowrap;
-    align-items: stretch;
-    gap: 20px;
-    padding: 32px 16px 36px;
+.home-hero__float,
+.home-hero__chip {
+  position: absolute;
+  transform: translateY(calc(var(--hero-scroll) * var(--depth) * -1));
+  will-change: transform;
+}
+
+.home-hero__float {
+  z-index: 1;
+  width: 120px;
+  height: auto;
+  border: 5px solid var(--color-bg-surface);
+  border-radius: 10px;
+  box-shadow: 0 20px 40px rgba(67, 20, 7, 0.2);
+}
+
+.home-hero__float--right {
+  top: 30px;
+  right: -6px;
+  rotate: 12deg;
+}
+
+.home-hero__float--left {
+  top: 330px;
+  left: -20px;
+  rotate: -12deg;
+}
+
+.home-hero__chip {
+  z-index: 4;
+}
+
+.home-hero__chip--photos {
+  top: 90px;
+  left: 0;
+}
+
+.home-hero__chip--pdf {
+  top: 300px;
+  right: -10px;
+  animation-delay: -2.5s;
+}
+
+.home-hero__chip--pdf .chip__icon {
+  background: var(--color-secondary-light);
+  color: var(--color-text-main);
+}
+
+.home-hero__chip--ai {
+  bottom: 70px;
+  left: 20px;
+}
+
+.home-hero__chip--ai .chip__icon {
+  background: var(--color-season-light);
+  color: var(--color-ai);
+}
+
+@media (max-width: 900px) {
+  .home-hero {
+    grid-template-columns: 1fr;
+    padding-bottom: 80px;
   }
 
-  .landing-hero__content {
-    flex: 0 0 auto;
-    gap: 16px;
+  .home-hero__stage {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
   }
 
-  .landing-hero__description {
-    font-size: 17px;
+  /* En celular el escenario va debajo del texto: si las piezas subieran al bajar, taparían los datos. */
+  .home-hero__float,
+  .home-hero__chip {
+    transform: none;
   }
 
-  .landing-hero__cta {
-    align-self: stretch;
+  .home-hero__chip {
+    padding: 10px 12px;
+    font-size: 0.75rem;
   }
 
-  .landing-hero__media {
-    flex: 0 0 auto;
+  .home-hero__chip--pdf {
+    right: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .home-hero__phone {
+    width: 280px;
+    height: 576px;
+    margin-left: -140px;
   }
 }

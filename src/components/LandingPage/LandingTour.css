@@ -1,0 +1,313 @@
+/* Tres pasos (FEAT-68, US R2): el celular queda fijo y cambia con cada paso. */
+
+.home-tour {
+  padding: 100px 0 120px;
+  scroll-margin-top: 80px;
+}
+
+.home .home-tour__heading {
+  margin-bottom: 24px;
+}
+
+.home-tour__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 60px;
+}
+
+/* En computadora, los textos y el celular comparten un renglón; las marcas invisibles le dan el largo y los dos
+   lados se quedan fijos mientras bajas. */
+.home-tour__aside,
+.home-tour__stage,
+.home-tour__triggers {
+  grid-row: 1;
+}
+
+.home-tour__aside {
+  position: sticky;
+  top: 90px;
+  grid-column: 1;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 120px);
+}
+
+.home-tour__triggers {
+  grid-column: 1 / -1;
+  pointer-events: none;
+}
+
+.home-tour__triggers div {
+  height: 75vh;
+}
+
+/* El último paso se queda fijo y completo un rato antes de que suba la sección siguiente. */
+.home-tour__triggers div:last-child {
+  height: 130vh;
+}
+
+/* Cada paso tiene el color de su pantalla. */
+.home-tour__step:nth-child(1),
+.home-tour__rail li:nth-child(1) {
+  --step-color: var(--color-primary);
+}
+
+.home-tour__step:nth-child(2),
+.home-tour__rail li:nth-child(2) {
+  --step-color: var(--color-secondary);
+}
+
+.home-tour__step:nth-child(3),
+.home-tour__rail li:nth-child(3) {
+  --step-color: var(--color-accent);
+}
+
+/* Riel: los tres pasos siempre a la vista en computadora, con el actual encendido. */
+.home-tour__rail {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 8px 0 0 4px;
+  list-style: none;
+}
+
+.home-tour__rail li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--color-text-muted);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  opacity: 0.55;
+  transition: opacity 0.3s ease;
+}
+
+.home-tour__rail li::before {
+  content: '';
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: var(--border-ink);
+  border-radius: 50%;
+  transition: background-color 0.3s ease;
+}
+
+.home-tour__rail .home-tour__rail-item--active {
+  color: var(--color-text-main);
+  opacity: 1;
+}
+
+.home-tour__rail .home-tour__rail-item--active::before {
+  background: var(--step-color);
+}
+
+.home-tour__steps {
+  position: relative;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Los tres pasos, uno encima del otro: se ve el actual. */
+.home-tour__step {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.4s ease,
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.home-tour__step--active {
+  opacity: 1;
+  transform: none;
+}
+
+.home-tour__big-number {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--step-color);
+  font-size: clamp(5rem, 9vw, 8rem);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+  -webkit-text-stroke: 2px var(--color-text-main);
+  paint-order: stroke fill;
+}
+
+/* «Paso 1» en letra chica: en computadora lo dice el número grande. */
+.home-tour__number {
+  display: none;
+  color: var(--color-primary-dark);
+  font-size: 0.875rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.home .home-tour__title {
+  margin: 8px 0 12px;
+  font-size: clamp(2.25rem, 4.4vw, 3.75rem);
+}
+
+.home-tour__description {
+  max-width: 460px;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 1.25rem;
+}
+
+.home-tour__stage {
+  position: sticky;
+  top: 90px;
+  grid-column: 2;
+  align-self: start;
+  display: grid;
+  place-items: center;
+  height: calc(100vh - 120px);
+  overflow: hidden;
+  border-radius: var(--radius-2xl);
+  background: var(--color-primary);
+  transition: background-color 0.6s ease;
+}
+
+.home-tour__stage--1 {
+  background: var(--color-secondary);
+}
+
+.home-tour__stage--2 {
+  background: var(--color-accent);
+}
+
+.home-tour__phone {
+  width: 280px;
+  height: 570px;
+  padding: 11px;
+  border-radius: 44px;
+  background: var(--color-card-ink);
+  box-shadow: 0 40px 80px rgba(67, 20, 7, 0.3);
+  rotate: -6deg;
+  transition: rotate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.home-tour__stage--1 .home-tour__phone {
+  rotate: 5deg;
+}
+
+.home-tour__stage--2 .home-tour__phone {
+  rotate: -3deg;
+}
+
+.home-tour__screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 34px;
+  background: var(--color-bg-surface);
+}
+
+.home-tour__screen img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: translateY(30px) scale(1.05);
+  transition:
+    opacity 0.5s ease,
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.home-tour__screen img.home-tour__shot--active {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 900px) {
+  .home-tour {
+    padding: 70px 0 80px;
+  }
+
+  .home-tour__body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .home-tour__rail,
+  .home-tour__big-number,
+  .home-tour__triggers {
+    display: none;
+  }
+
+  .home-tour__aside,
+  .home-tour__stage {
+    grid-row: auto;
+    grid-column: auto;
+  }
+
+  .home-tour__aside {
+    position: static;
+    display: block;
+    height: auto;
+  }
+
+  .home-tour__steps {
+    position: static;
+  }
+
+  .home-tour__number {
+    display: inline;
+  }
+
+  .home-tour__description {
+    font-size: inherit;
+  }
+
+  .home-tour__stage {
+    z-index: 1;
+    order: -1;
+    top: 72px;
+    height: 46vh;
+    border-radius: var(--radius-xl);
+  }
+
+  .home-tour__phone {
+    width: auto;
+    height: min(350px, calc(46vh - 24px));
+    aspect-ratio: 170 / 350;
+    padding: 7px;
+    border-radius: 30px;
+  }
+
+  .home-tour__screen {
+    border-radius: 24px;
+  }
+
+  .home-tour__step {
+    position: relative;
+    inset: auto;
+    z-index: 2;
+    min-height: 60vh;
+    opacity: 0.3;
+    transform: none;
+  }
+
+  .home-tour__step--active {
+    opacity: 1;
+  }
+
+  /* En celular el texto pasa por encima del celular fijo: va en su propia tarjeta para que se lea. */
+  .home-tour__card {
+    padding: 20px 22px;
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-base);
+    box-shadow: var(--shadow-float);
+  }
+}
