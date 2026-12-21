@@ -7,8 +7,8 @@
 }
 
 .seasonal-buy--box.seasonal-buy--offer {
-  padding-top: 16px;
-  border-top: 1px dashed var(--color-primary-lighter);
+  padding-top: 18px;
+  border-top: 1px solid var(--color-border);
 }
 
 .seasonal-buy--box.seasonal-buy--confirming {
@@ -46,9 +46,11 @@
 }
 
 .seasonal-buy__amount {
-  font-size: 34px;
-  line-height: 1.1;
-  color: var(--color-primary-dark);
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  color: var(--color-text-main);
 }
 
 .seasonal-buy__button {
@@ -57,21 +59,21 @@
   justify-content: center;
   gap: 10px;
   width: 100%;
-  padding: 16px 24px;
+  padding: 15px 24px;
   border: none;
   border-radius: var(--radius-full);
-  background: var(--color-primary);
+  background: var(--color-primary-dark);
   color: var(--color-text-inverted);
   font: inherit;
   font-size: 18px;
-  font-weight: 700;
-  box-shadow: var(--shadow-md);
+  font-weight: 800;
+  box-shadow: none;
   cursor: pointer;
   transition: background 0.2s;
 }
 
 .seasonal-buy__button:hover:not(:disabled) {
-  background: var(--color-primary-dark);
+  background: var(--color-text-main);
 }
 
 .seasonal-buy__button:disabled {
@@ -201,7 +203,7 @@
   padding: 14px 16px;
   border-radius: var(--radius-md);
   background: var(--color-bg-subtle);
-  color: var(--color-text-muted);
+  color: var(--color-text-main);
   font-size: 15px;
   line-height: 1.4;
   list-style: none;
@@ -265,7 +267,7 @@
   .seasonal-buy--bar .seasonal-buy__button {
     flex: 0 1 auto;
     width: auto;
-    padding: 14px 30px;
+    padding: 13px 30px;
     font-size: 17px;
     box-shadow: none;
   }

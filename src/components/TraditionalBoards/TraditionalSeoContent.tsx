@@ -1,8 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import type { FaqItem } from '../../utils/faqJsonLd';
 import { FaqSection } from '../Faq/FaqSection';
-import '../LandingPage/LandingPage.css';
-import '../LandingPage/LandingSteps.css';
 
 const STEP_IDS = ['size', 'cards', 'print'] as const;
 const FAQ_IDS = ['free', 'howMany', 'size', 'account', 'deck', 'why'] as const;
@@ -21,37 +19,33 @@ export const TraditionalSeoContent = () => {
 
   return (
     <>
-      <section className="landing-section landing-section--band">
-        <div className="landing-section__inner landing-steps">
-          <div className="landing-section__header">
-            <h2 className="landing-section__title">{t('traditional.seo.steps.title')}</h2>
-          </div>
-          <ol className="landing-steps__list">
+      <section className="home-section traditional-seo">
+        <div className="home-wrap">
+          <h2 className="home-heading traditional-seo__title">{t('traditional.seo.steps.title')}</h2>
+          <ol className="traditional-seo__steps">
             {STEP_IDS.map((id, index) => (
-              <li key={id} className="landing-steps__step">
-                <div className="landing-steps__heading">
-                  <span className="landing-steps__number" aria-hidden="true">
-                    {index + 1}
-                  </span>
-                  <h3 className="landing-steps__title">{t(`traditional.seo.steps.${id}.title`)}</h3>
-                </div>
-                <p className="landing-steps__description">{t(`traditional.seo.steps.${id}.description`)}</p>
+              <li key={id} className="traditional-seo__step">
+                <span className="traditional-seo__number" aria-hidden="true">
+                  {index + 1}
+                </span>
+                <h3 className="traditional-seo__step-title">{t(`traditional.seo.steps.${id}.title`)}</h3>
+                <p className="traditional-seo__text">{t(`traditional.seo.steps.${id}.description`)}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="landing-section">
-        <div className="landing-section__inner">
-          <div className="landing-section__header">
-            <h2 className="landing-section__title">{t('traditional.seo.about.title')}</h2>
-            <p className="landing-section__subtitle">{t('traditional.seo.about.text')}</p>
-          </div>
+      <section className="home-band traditional-seo__about-band">
+        <div className="home-band__inner traditional-seo__about">
+          <h2 className="traditional-seo__about-title">{t('traditional.seo.about.title')}</h2>
+          <p className="traditional-seo__about-text">{t('traditional.seo.about.text')}</p>
         </div>
       </section>
 
-      <FaqSection title={t('traditional.seo.faq.title')} items={faqItems} />
+      <div className="home-wrap">
+        <FaqSection title={t('traditional.seo.faq.title')} items={faqItems} variant="home" />
+      </div>
     </>
   );
 };

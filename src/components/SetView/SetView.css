@@ -41,7 +41,7 @@
   border-radius: var(--radius-full);
   font-family: var(--font-body);
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
@@ -59,24 +59,25 @@
 
 .set-button--primary,
 .set-button--primary:hover {
-  background: var(--color-primary);
+  background: var(--color-primary-dark);
   color: var(--color-text-inverted);
 }
 
 .set-button--primary:hover:not(:disabled) {
-  background: var(--color-primary-dark);
+  background: var(--color-text-main);
 }
 
 .set-button--secondary,
 .set-button--secondary:hover {
-  padding: 10px 20px;
-  border: 2px solid var(--color-primary-lighter);
+  padding: 11px 21px;
+  border: 1px solid var(--color-border-dark);
   background: var(--color-bg-surface);
-  color: var(--color-primary-dark);
+  color: var(--color-text-main);
 }
 
 .set-button--secondary:hover:not(:disabled) {
-  background: var(--color-bg-subtle);
+  background: var(--color-bg-surface);
+  border-color: var(--color-primary);
 }
 
 .set-button--ai,
@@ -92,7 +93,6 @@
 .set-button--large {
   padding: 14px 26px;
   font-size: 17px;
-  box-shadow: 0 6px 16px color-mix(in srgb, var(--color-primary) 28%, transparent);
 }
 
 .set-button--small,
@@ -198,6 +198,8 @@
 
   .set-section__title {
     font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
   }
 
   .set-section__count {
@@ -206,5 +208,27 @@
 
   .set-section__note {
     font-size: 13px;
+  }
+}
+
+/* Barra fija de «Descargar PDF», solo en celular y con la lotería lista (FEAT-68, US R17) */
+.set-view__download-bar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .set-view__download-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    display: flex;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--color-border);
+    background: var(--color-bg-secondary);
+    box-shadow: 0 -6px 16px color-mix(in srgb, var(--color-text-main) 8%, transparent);
+  }
+
+  .set-view__download-bar .set-button {
+    flex: 1 1 auto;
   }
 }

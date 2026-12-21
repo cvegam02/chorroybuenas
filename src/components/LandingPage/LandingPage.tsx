@@ -1,15 +1,19 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import './LandingPage.css';
+import './LandingHome.css';
+import './LandingAboutFaq.css';
 import { LandingAbout } from './LandingAbout';
+import { LandingAiDemo } from './LandingAiDemo';
 import { LandingFaq } from './LandingFaq';
-import { LandingFeatures } from './LandingFeatures';
 import { LandingFinalCta } from './LandingFinalCta';
+import { LandingGame } from './LandingGame';
 import { LandingHero } from './LandingHero';
 import { LandingOccasions } from './LandingOccasions';
 import { LandingPaths } from './LandingPaths';
-import { LandingShowcase } from './LandingShowcase';
-import { LandingSteps } from './LandingSteps';
+import { LandingScene } from './LandingScene';
+import { LandingTour } from './LandingTour';
+import { revealOnScroll } from './homeMotion';
 import { useLandingPrices } from './useLandingPrices';
 import { OfferBannerSlot } from '../OfferBanner/OfferBannerSlot';
 
@@ -27,22 +31,36 @@ const useScrollToHash = () => {
   }, [hash, key]);
 };
 
+/** Inicio (P1), rediseñado en FEAT-68 (US R2): «Producto al frente». */
 export const LandingPage = ({ onStart }: LandingPageProps) => {
   const prices = useLandingPrices();
+  const rootRef = useRef<HTMLElement>(null);
   useScrollToHash();
 
+  useEffect(() => {
+    const root = rootRef.current;
+    return root ? revealOnScroll(root) : undefined;
+  }, []);
+
   return (
-    <main className="landing-page">
+    <main className="landing-page home" ref={rootRef}>
       <OfferBannerSlot placement="home" />
-      <LandingHero onStart={onStart} />
-      <LandingPaths aiPrice={prices.aiPrice} themedPrice={prices.themedPrice} />
-      <LandingShowcase />
-      <LandingSteps />
-      <LandingFeatures />
-      <LandingOccasions />
-      <LandingAbout />
-      <LandingFaq aiPrice={prices.aiPrice} />
-      <LandingFinalCta onStart={onStart} />
+      <div className="home-wrap">
+        <LandingHero onStart={onStart} />
+        <LandingScene />
+        <LandingTour />
+      </div>
+      <LandingAiDemo aiPrice={prices.aiPrice} />
+      <LandingGame />
+      <div className="home-wrap">
+        <LandingPaths themedPrice={prices.themedPrice} />
+        <LandingOccasions />
+        <section className="home-section home-section--flush home-about">
+          <LandingAbout />
+          <LandingFaq aiPrice={prices.aiPrice} />
+        </section>
+        <LandingFinalCta onStart={onStart} />
+      </div>
     </main>
   );
 };

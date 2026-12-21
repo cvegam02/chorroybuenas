@@ -1,4 +1,5 @@
-/* C1 Cartas, rediseño (FEAT-34, US A2). Las ventanas y el renombrado siguen en CardEditor.css. */
+/* C1 Cartas (FEAT-34, US A2; estilo del rediseño y orden de celular en FEAT-68, US R12: subir fotos y cartas
+   primero, «Ajustes» abajo). Las ventanas y el renombrado siguen en CardEditor.css. */
 
 .deck {
   display: flex;
@@ -36,24 +37,45 @@
 .deck__title {
   margin: 0 0 6px;
   color: var(--color-text-main);
-  font-size: 28px;
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
 }
 
 .deck__subtitle {
   margin: 0;
   color: var(--color-text-muted);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.5;
+}
+
+/* «Ajustes»: tipo de lotería y qué se ve en las cartas. */
+.deck__settings {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.deck__settings-title {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
 }
 
 .deck__progress {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 16px;
-  border: 1px solid var(--color-primary-lightest);
-  border-radius: var(--radius-md);
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
   background: var(--color-bg-surface);
+  box-shadow: var(--shadow-sm);
 }
 
 .deck__progress-head {
@@ -65,6 +87,11 @@
 
 .deck__progress-count {
   font-size: 18px;
+}
+
+.deck__progress-count strong {
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 .deck__progress-min {
@@ -206,10 +233,9 @@
 }
 
 .deck__tips {
-  padding: 12px 16px;
-  border: 1px solid var(--color-primary-lightest);
+  padding: 14px 18px;
   border-radius: var(--radius-md);
-  background: var(--color-bg-surface);
+  background: var(--color-card-cream);
 }
 
 .deck__tips summary {
@@ -270,7 +296,9 @@
 .deck__cards-title {
   margin: 0;
   color: var(--color-text-main);
-  font-size: 22px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
 
 .deck__hint {
@@ -290,10 +318,10 @@
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  padding: 28px 16px;
-  border: 2px dashed var(--color-primary-lighter);
+  padding: 32px 16px;
+  border: 2px dashed var(--color-primary-light);
   border-radius: var(--radius-lg);
-  background: var(--color-bg-subtle);
+  background: var(--color-bg-surface);
   color: var(--color-text-muted);
   font: inherit;
   font-size: 14px;
@@ -302,12 +330,15 @@
 
 .deck__dropzone strong {
   color: var(--color-text-main);
-  font-size: 17px;
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 .deck__dropzone svg {
-  color: var(--color-primary);
-  font-size: 22px;
+  margin-bottom: 4px;
+  color: var(--color-primary-dark);
+  font-size: 26px;
 }
 
 .deck__dropzone:hover:not(:disabled),
@@ -326,19 +357,20 @@
   gap: 8px;
   width: 100%;
   margin-top: 4px;
+  min-height: 50px;
   padding: 12px 22px;
   border: none;
   border-radius: var(--radius-full);
-  background: var(--color-primary);
+  background: var(--color-primary-dark);
   color: var(--color-text-inverted);
   font: inherit;
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 800;
   cursor: pointer;
 }
 
 .deck__next:hover:not(:disabled) {
-  background: var(--color-primary-dark);
+  background: var(--color-text-main);
 }
 
 /* Si faltan cartas el botón se ve apagado. */
@@ -353,6 +385,63 @@
 .deck summary:focus-visible {
   outline: 3px solid var(--color-primary-dark);
   outline-offset: 2px;
+}
+
+/* En celular, las dos columnas se deshacen para acomodar: título, subir fotos, avance, cartas, ajustes y lo demás. */
+@media (max-width: 768px) {
+  .deck__columns {
+    gap: 20px;
+  }
+
+  .deck__aside,
+  .deck__main {
+    display: contents;
+  }
+
+  .deck__header {
+    order: 1;
+  }
+
+  .card-editor__waiting-banner {
+    order: 2;
+  }
+
+  .deck__dropzone {
+    order: 3;
+  }
+
+  .deck__progress {
+    order: 4;
+  }
+
+  .deck__ai {
+    order: 5;
+  }
+
+  .deck__cards-head {
+    order: 6;
+    margin-top: 8px;
+  }
+
+  .deck__grid {
+    order: 7;
+    margin-top: -8px;
+  }
+
+  .deck__settings {
+    order: 8;
+    margin-top: 12px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-border-dark);
+  }
+
+  .deck__tips {
+    order: 9;
+  }
+
+  .deck__links {
+    order: 10;
+  }
 }
 
 @media (min-width: 769px) {

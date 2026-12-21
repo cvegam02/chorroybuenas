@@ -70,7 +70,7 @@ Estas reglas mandan sobre las reglas globales del usuario cuando se contradigan 
 - **Sin ceremonia extra:** no lanzar agentes de planeación o de revisión, no buscar proyectos de referencia en GitHub ni agregar pasadas de investigación que el usuario no pidió. Esto sustituye lo que piden las reglas globales.
 - **Pruebas primero en lo que toca dinero:** todo cambio en saldos, cobros, pagos, promociones o permisos se empieza escribiendo la prueba que falla (en `tests/` para el código, en `supabase/tests/` para la base) y luego el código que la hace pasar. Es la única regla global que se conserva: fue lo que encontró los errores reales. En lo demás, las pruebas se escriben cuando la historia lo pida.
 - **Las bases reales pueden no coincidir con las migraciones del repo.** Antes de migrar un entorno, revisar su estado real (permisos, reglas de acceso, columnas) y respaldar lo que se va a tocar.
-- **Verificación:** `npm run typecheck`, `npm run lint` y `npm test` después de cada cambio; `npm run test:db` además cuando se toque una migración. `npm run build` solo cuando el usuario lo pida. No verificar en el navegador por iniciativa propia: describir la pantalla para que el usuario la revise.
+- **Verificación:** `npm run typecheck`, `npm run lint` y `npm test` después de cada cambio; `npm run test:db` además cuando se toque una migración. `npm run build` solo cuando el usuario lo pida. No verificar en el navegador por iniciativa propia: describir la pantalla para que el usuario la revise. Excepción: en el rediseño (FEAT-68) sí se revisa en el navegador para dar una pantalla por terminada, como piden las skills de diseño (decidido el 2026-12-21).
 
 ## Front-end: todo se diseña contra el sitio construido
 

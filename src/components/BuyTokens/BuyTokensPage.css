@@ -21,6 +21,8 @@
   margin: 0;
   color: var(--color-text-main);
   font-size: clamp(24px, 3.5vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
 
 .buy-tokens__usd {
@@ -39,7 +41,7 @@
   max-width: 1100px;
   margin: 16px auto 0;
   padding: 16px 20px;
-  border: 2px solid var(--color-primary-lighter);
+  border: 1px solid var(--color-border-dark);
   border-radius: var(--radius-md);
   background: var(--color-bg-subtle);
 }
@@ -62,7 +64,7 @@
 
 .buy-tokens__message button {
   padding: 8px 16px;
-  border: 1px solid var(--color-primary-lighter);
+  border: 1px solid var(--color-border-dark);
   border-radius: var(--radius-full);
   background: var(--color-bg-surface);
   color: var(--color-text-main);
@@ -95,7 +97,7 @@
   justify-content: space-between;
   gap: 14px;
   padding: 18px 22px;
-  border: 2px solid var(--color-primary-lighter);
+  border: 1px solid var(--color-border-dark);
   border-radius: var(--radius-lg);
   background: var(--color-bg-subtle);
 }
@@ -111,21 +113,21 @@
   padding: 10px 22px;
   border: none;
   border-radius: var(--radius-full);
-  background: var(--color-primary);
+  background: var(--color-primary-dark);
   color: var(--color-text-inverted);
   font: inherit;
-  font-weight: 700;
+  font-weight: 800;
   cursor: pointer;
 }
 
 .buy-tokens__retry:hover {
-  background: var(--color-primary-dark);
+  background: var(--color-text-main);
 }
 
 /* Encabezado: saldo, o invitación a crear cuenta */
 
 .buy-tokens__hero {
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  background: var(--color-primary-dark);
   color: var(--color-text-inverted);
 }
 
@@ -151,6 +153,8 @@
   color: inherit;
   font-size: clamp(30px, 5vw, 46px);
   line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.04em;
 }
 
 .buy-tokens__subtitle {
@@ -257,7 +261,7 @@
 
 .buy-tokens__custom,
 .buy-tokens__promo {
-  border: 1px solid var(--color-primary-lightest);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-bg-surface);
 }
@@ -273,6 +277,8 @@
   margin: 0 0 4px;
   color: var(--color-text-main);
   font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 .buy-tokens__custom-range,
@@ -292,10 +298,10 @@
   flex: 0 0 auto;
   width: 48px;
   height: 48px;
-  border: 1px solid var(--color-primary-lightest);
+  border: 1px solid var(--color-border-dark);
   border-radius: var(--radius-md);
-  background: var(--color-bg-subtle);
-  color: var(--color-primary-dark);
+  background: var(--color-bg-surface);
+  color: var(--color-text-main);
   font: inherit;
   font-size: 24px;
   font-weight: 700;
@@ -310,8 +316,9 @@
   gap: 6px;
   min-width: 0;
   padding: 8px;
-  border: 2px solid var(--color-primary);
+  border: 1px solid var(--color-border-dark);
   border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
 }
 
 .buy-tokens__amount-input {
@@ -346,10 +353,10 @@
 
 .buy-tokens__shortcut {
   padding: 8px 14px;
-  border: 1px solid var(--color-primary-lightest);
+  border: 1px solid var(--color-border-dark);
   border-radius: var(--radius-full);
   background: var(--color-bg-surface);
-  color: var(--color-text-muted);
+  color: var(--color-text-main);
   font: inherit;
   font-size: 15px;
   font-weight: 700;
@@ -357,8 +364,9 @@
 }
 
 .buy-tokens__shortcut--current {
-  border-color: var(--color-primary);
-  background: var(--color-primary-lightest);
+  border-color: var(--color-primary-dark);
+  background: var(--color-primary-dark);
+  color: var(--color-text-inverted);
 }
 
 .buy-tokens__custom-footer {
@@ -368,7 +376,7 @@
   justify-content: space-between;
   gap: 12px;
   padding-top: 14px;
-  border-top: 1px dashed var(--color-primary-lighter);
+  border-top: 1px solid var(--color-border);
 }
 
 .buy-tokens__custom-total {
@@ -392,16 +400,16 @@
   padding: 12px 26px;
   border: none;
   border-radius: var(--radius-full);
-  background: var(--color-primary);
+  background: var(--color-primary-dark);
   color: var(--color-text-inverted);
   font: inherit;
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 800;
   cursor: pointer;
 }
 
 .buy-tokens__custom-buy:hover:not(:disabled) {
-  background: var(--color-primary-dark);
+  background: var(--color-text-main);
 }
 
 .buy-tokens__custom-buy:disabled,
@@ -438,7 +446,7 @@
   padding: 0 18px;
   border: none;
   border-radius: var(--radius-md);
-  background: var(--color-primary);
+  background: var(--color-primary-dark);
   color: var(--color-text-inverted);
   font: inherit;
   font-weight: 700;
@@ -463,7 +471,7 @@
   min-width: 0;
   width: 100%;
   padding: 12px 14px;
-  border: 1px solid var(--color-primary-lighter);
+  border: 1px solid var(--color-border-dark);
   border-radius: var(--radius-md);
   font: inherit;
   font-size: 16px;

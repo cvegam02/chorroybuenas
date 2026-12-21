@@ -5,21 +5,37 @@
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
   background: var(--color-bg-surface);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-md);
 }
 
 .themed-card__cover-wrap {
-  display: flex;
-  background: var(--color-text-main);
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-card-cream);
 }
 
+/* La portada es vertical y de proporción variable: se ve completa y centrada, como una hoja sobre la mesa (FEAT-68). */
 .themed-card__cover {
+  position: absolute;
+  top: 50%;
+  left: 50%;
   display: block;
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
+  box-sizing: border-box;
+  max-width: calc(100% - 36px);
+  max-height: calc(100% - 36px);
+  border-radius: 8px;
+  background: var(--color-bg-surface);
+  box-shadow: var(--shadow-md);
+  transform: translate(-50%, -50%);
+}
+
+div.themed-card__cover {
+  height: calc(100% - 36px);
+  aspect-ratio: 2 / 3;
 }
 
 .themed-card__body {
@@ -31,6 +47,16 @@
   padding: 20px;
 }
 
+/* Temática de la lotería, en el catálogo de una sola cuadrícula (FEAT-68, decisión 23). */
+.themed-card__theme {
+  margin: 0 0 -6px;
+  color: var(--color-primary-dark);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 /* Siempre dos renglones de alto; el nombre largo se corta con «…» (completo en P6) (FEAT-49, US A8). */
 .themed-card__name {
   display: -webkit-box;
@@ -39,6 +65,8 @@
   overflow: hidden;
   color: var(--color-text-main);
   font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
   line-height: 1.25;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -55,10 +83,10 @@
 }
 
 .themed-card__tag {
-  padding: 5px 12px;
+  padding: 4px 11px;
   border-radius: var(--radius-full);
   background: var(--color-bg-subtle);
-  color: var(--color-text-muted);
+  color: var(--color-text-main);
   font-size: 14px;
   font-weight: 700;
 }
@@ -104,8 +132,10 @@
 }
 
 .themed-card__price-amount {
-  color: var(--color-primary-dark);
+  color: var(--color-text-main);
   font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
 
 .themed-card__owned {
@@ -115,9 +145,10 @@
 
 .themed-card__button {
   flex: 1 1 160px;
-  padding: 14px 22px;
+  padding: 13px 22px;
+  border: none;
   border-radius: var(--radius-full);
-  background: var(--color-primary);
+  background: var(--color-primary-dark);
   color: var(--color-text-inverted);
   font-size: 17px;
   font-weight: 700;
@@ -126,7 +157,7 @@
 }
 
 .themed-card__button:hover {
-  background: var(--color-primary-dark);
+  background: var(--color-text-main);
   color: var(--color-text-inverted);
 }
 

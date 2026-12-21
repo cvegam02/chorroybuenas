@@ -26,6 +26,8 @@
   font-family: var(--font-display);
   font-size: 24px;
   line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
 
 .share-dialog__head p {
@@ -72,7 +74,7 @@
   display: flex;
   align-items: stretch;
   overflow: hidden;
-  border: 1px solid var(--color-primary-lightest);
+  border: 1px solid var(--color-border-dark);
   border-radius: var(--radius-md);
   background: var(--color-bg-subtle);
 }
@@ -97,7 +99,7 @@
   gap: 6px;
   padding: 0 16px;
   border: none;
-  border-left: 1px solid var(--color-primary-lightest);
+  border-left: 1px solid var(--color-border-dark);
   background: var(--color-bg-surface);
   color: var(--color-primary-dark);
   font: inherit;
@@ -281,7 +283,7 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: var(--color-primary-lightest);
+  background: var(--color-card-cream);
   color: var(--color-primary-dark);
   font-size: 13px;
   font-weight: 800;
@@ -337,10 +339,10 @@
   gap: 8px;
   min-height: 40px;
   padding: 8px 14px;
-  border: 1px solid var(--color-primary-lightest);
+  border: 1px solid var(--color-border-dark);
   border-radius: var(--radius-full);
   background: var(--color-bg-surface);
-  color: var(--color-primary-dark);
+  color: var(--color-text-main);
   font: inherit;
   font-size: 14px;
   font-weight: 700;

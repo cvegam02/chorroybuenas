@@ -1,7 +1,7 @@
 /* Encabezado de la página de una lotería (U2): regreso, nombre, etiquetas y botones del estado */
 
 .set-header {
-  border-bottom: 1px solid var(--color-primary-lightest);
+  border-bottom: 1px solid var(--color-border);
   background: var(--color-bg-surface);
 }
 
@@ -79,9 +79,9 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  border: none;
+  border: 1px solid var(--color-border-dark);
   border-radius: var(--radius-full);
-  background: var(--color-bg-subtle);
+  background: var(--color-bg-surface);
   color: var(--color-primary-dark);
   font-size: 16px;
   cursor: pointer;
@@ -89,7 +89,8 @@
 }
 
 .set-header__rename-trigger:hover {
-  background: var(--color-primary-lightest);
+  background: var(--color-bg-surface);
+  border-color: var(--color-primary);
 }
 
 .set-header__rename {
@@ -106,7 +107,7 @@
   max-width: 420px;
   min-height: 48px;
   padding: 10px 16px;
-  border: 2px solid var(--color-primary-lighter);
+  border: 1px solid var(--color-border-dark);
   border-radius: var(--radius-md);
   background: var(--color-bg-surface);
   color: var(--color-text-main);
@@ -116,7 +117,7 @@
 }
 
 .set-header__rename-input:focus {
-  border-color: var(--color-primary);
+  border-color: var(--color-primary-dark);
   outline: none;
 }
 
@@ -169,7 +170,7 @@
 }
 
 .set-header__tag--tokens {
-  border-color: var(--color-primary-lightest);
+  border-color: var(--color-border-dark);
   background: var(--color-bg-surface);
   color: var(--color-text-muted);
 }
@@ -235,6 +236,8 @@
   .set-header__title {
     font-size: 28px;
     line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -0.04em;
   }
 
   .set-header__tags {
@@ -246,14 +249,25 @@
     padding: 4px 10px;
   }
 
+  /* «Cantar» y «Compartida» lado a lado; «Descargar PDF» pasa a la barra fija de abajo (FEAT-68, US R17) */
   .set-header__actions {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .set-header__download {
+    display: none;
+  }
+
+  .set-header__actions .set-button {
+    padding: 9px 16px;
+    font-size: 15px;
   }
 
   .set-header__sing {
-    align-items: stretch;
+    align-items: flex-start;
   }
 
   .set-header__actions:has(.set-header__sing-reason) {

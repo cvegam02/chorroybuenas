@@ -29,10 +29,12 @@ interface ThemedCardProps {
   usdRate?: number | null;
   /** false en la vista previa del asistente: el botón se ve igual pero no lleva a ningún lado. */
   linked?: boolean;
+  /** Nombre de la temática, como etiqueta arriba del nombre (catálogo en una cuadrícula, FEAT-68 decisión 23). */
+  themeName?: string;
 }
 
 /** Tarjeta de una lotería temática (P5), del mismo tamaño en todas las temáticas (FEAT-49, US A8). La vista previa del asistente usa esta misma (FEAT-48, decisión 14). */
-export const ThemedCard = ({ loteria, isOwned = false, usdRate = null, linked = true }: ThemedCardProps) => {
+export const ThemedCard = ({ loteria, isOwned = false, usdRate = null, linked = true, themeName }: ThemedCardProps) => {
   const { t, i18n } = useTranslation();
   const name = localizedText(loteria.name_es, loteria.name_en, i18n.language);
   const description = localizedText(loteria.description_es, loteria.description_en, i18n.language);
@@ -71,6 +73,7 @@ export const ThemedCard = ({ loteria, isOwned = false, usdRate = null, linked = 
         )}
       </div>
       <div className="themed-card__body">
+        {themeName && <p className="themed-card__theme">{themeName}</p>}
         <h3 className="themed-card__name">{name}</h3>
         <ul className="themed-card__tags">
           <li className="themed-card__tag themed-card__tag--mode">

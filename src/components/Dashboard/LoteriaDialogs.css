@@ -26,7 +26,7 @@
   background: var(--color-bg-surface);
   color: var(--color-text-main);
   font-family: var(--font-body);
-  box-shadow: 0 20px 40px color-mix(in srgb, var(--color-text-main) 30%, transparent);
+  box-shadow: var(--shadow-float);
 }
 
 .loteria-dialog__icon {
@@ -46,6 +46,8 @@
   font-size: 22px;
   line-height: 1.25;
   overflow-wrap: anywhere;
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
 
 .loteria-dialog__label {
@@ -61,13 +63,14 @@
   box-sizing: border-box;
   width: 100%;
   padding: 12px 14px;
-  border: 2px solid var(--color-primary);
+  border: 1px solid var(--color-primary-dark);
   border-radius: var(--radius-md);
   background: var(--color-bg-surface);
   color: var(--color-text-main);
   font: inherit;
   font-size: 17px;
   font-weight: 600;
+  min-height: 48px;
 }
 
 .loteria-dialog__hint {
@@ -88,7 +91,7 @@
   gap: 10px;
   padding: 10px 12px;
   border-radius: var(--radius-md);
-  background: var(--color-bg-subtle);
+  background: var(--color-card-cream);
   color: var(--color-text-muted);
   font-size: 14px;
 }
@@ -132,26 +135,26 @@
 .loteria-dialog__button {
   min-height: 44px;
   padding: 12px 18px;
-  border: 1px solid var(--color-primary-lightest);
+  border: 1px solid var(--color-border-dark);
   border-radius: var(--radius-full);
   background: var(--color-bg-surface);
-  color: var(--color-text-muted);
+  color: var(--color-text-main);
   font: inherit;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 800;
   cursor: pointer;
 }
 
 .loteria-dialog__button--primary {
   padding: 12px 22px;
-  border-color: var(--color-primary);
-  background: var(--color-primary);
+  border-color: var(--color-primary-dark);
+  background: var(--color-primary-dark);
   color: var(--color-text-inverted);
 }
 
 .loteria-dialog__button--primary:hover:not(:disabled) {
-  border-color: var(--color-primary-dark);
-  background: var(--color-primary-dark);
+  border-color: var(--color-text-main);
+  background: var(--color-text-main);
 }
 
 .loteria-dialog__button--danger {
@@ -159,6 +162,15 @@
   border-color: var(--color-danger);
   background: var(--color-danger);
   color: var(--color-text-inverted);
+}
+
+.loteria-dialog__button:not(.loteria-dialog__button--primary):not(.loteria-dialog__button--danger):hover:not(:disabled) {
+  border-color: var(--color-primary);
+}
+
+.loteria-dialog__button--danger:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--color-danger) 85%, var(--color-text-main));
+  background: color-mix(in srgb, var(--color-danger) 85%, var(--color-text-main));
 }
 
 .loteria-dialog__button:disabled {
@@ -171,4 +183,22 @@
 .loteria-dialog__input:focus-visible {
   outline: 2px solid var(--color-primary-dark);
   outline-offset: 2px;
+}
+
+/* En pantallas angostas los botones caben en un renglón (FEAT-68, US R22) */
+@media (max-width: 360px) {
+  .loteria-dialog__overlay {
+    padding: 16px;
+  }
+
+  .loteria-dialog {
+    padding: 20px;
+  }
+
+  .loteria-dialog__button,
+  .loteria-dialog__button--primary,
+  .loteria-dialog__button--danger {
+    padding: 12px 14px;
+    white-space: nowrap;
+  }
 }

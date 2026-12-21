@@ -1,0 +1,176 @@
+/* «¿Qué es Chorro y Buenas?» y preguntas frecuentes (FEAT-68, US R2): dos bloques apilados. */
+
+.home-about__intro {
+  scroll-margin-top: 90px;
+}
+
+.home-about__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px 60px;
+  align-items: end;
+  margin-bottom: 48px;
+}
+
+.home .home-about__title {
+  margin-bottom: 0;
+}
+
+.home-about__description {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* Los tres puntos, solo texto: una línea café arriba de cada uno, como las preguntas. */
+.home-about__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-about__fact {
+  padding-top: 24px;
+  border-top: var(--border-ink);
+}
+
+.home .home-about__fact-title {
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.home-about__fact-description {
+  margin: 12px 0 0;
+  color: var(--color-text-muted);
+}
+
+.home-about__privacy {
+  margin: 36px 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+.home-about__privacy a {
+  color: var(--color-primary-dark);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+/* Preguntas: título a la izquierda, preguntas a la derecha. */
+.home-faq {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px 60px;
+  align-items: start;
+  margin-top: 100px;
+}
+
+.home .home-faq__title {
+  font-size: clamp(2rem, 3.4vw, 2.875rem);
+}
+
+.home-faq__item {
+  padding: 22px 0;
+  border-bottom: var(--border-ink);
+}
+
+.home-faq__item:first-of-type {
+  border-top: var(--border-ink);
+}
+
+.home-faq__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  list-style: none;
+  cursor: pointer;
+}
+
+.home-faq__question::-webkit-details-marker {
+  display: none;
+}
+
+/* El «+» se dibuja con dos barras, no con un carácter, para que quede exacto al centro; abierto gira a «×». */
+.home-faq__question::after {
+  content: '';
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--color-primary-lightest);
+  background-image:
+    linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size:
+    14px 2.5px,
+    2.5px 14px;
+  color: var(--color-primary-dark);
+  transition:
+    rotate 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.home-faq__item[open] .home-faq__question::after {
+  background-color: var(--color-primary-dark);
+  color: var(--color-text-inverted);
+  rotate: 45deg;
+}
+
+.home-faq__question:focus-visible {
+  outline: 3px solid var(--color-text-main);
+  outline-offset: 4px;
+}
+
+.home-faq__answer {
+  max-width: 560px;
+  margin: 12px 0 0;
+  color: var(--color-text-muted);
+}
+
+/* Preguntas solas en una página (FaqSection, variante «home»): sin el bloque de arriba. */
+.home-faq--page {
+  margin-top: 120px;
+}
+
+@media (max-width: 900px) {
+  .home-faq--page {
+    margin-top: 80px;
+  }
+
+  .home-about__header,
+  .home-faq {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-about__header {
+    margin-bottom: 32px;
+  }
+
+  .home-about__facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .home .home-about__fact-title {
+    font-size: 1.3125rem;
+  }
+
+  .home-faq {
+    margin-top: 70px;
+  }
+
+  .home-faq__question {
+    font-size: 1.1875rem;
+  }
+}

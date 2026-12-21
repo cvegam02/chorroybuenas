@@ -43,7 +43,7 @@
   flex-direction: column;
   overflow-y: auto;
   overflow-x: hidden;
-  box-shadow: 2px 0 12px rgba(234, 88, 12, 0.06);
+  box-shadow: 2px 0 12px color-mix(in srgb, var(--color-text-main) 5%, transparent);
 }
 
 .admin-panel__sidebar-brand {
@@ -148,7 +148,7 @@
 .admin-panel__nav-item--active {
   background: var(--color-primary-lightest);
   color: var(--color-primary);
-  box-shadow: inset 3px 0 0 var(--color-primary);
+  box-shadow: inset 3px 0 0 var(--color-primary-dark);
 }
 
 .admin-panel__nav-item--active:hover {
@@ -180,8 +180,8 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: var(--color-primary);
-  color: #fff;
+  background: var(--color-primary-dark);
+  color: var(--color-text-inverted);
   font-size: 0.875rem;
   font-weight: 700;
   display: flex;
@@ -247,27 +247,27 @@
 }
 
 .admin-badge--approved {
-  background: rgba(22, 163, 74, 0.12);
-  color: #15803d;
+  background: color-mix(in srgb, var(--color-secondary) 18%, var(--color-bg-surface));
+  color: var(--color-text-main);
 }
 
 .admin-badge--pending {
-  background: rgba(234, 179, 8, 0.15);
-  color: #a16207;
+  background: var(--color-accent-light);
+  color: var(--color-text-main);
 }
 
 .admin-badge--rejected {
-  background: rgba(220, 38, 38, 0.1);
-  color: #b91c1c;
+  background: color-mix(in srgb, var(--color-danger) 10%, var(--color-bg-surface));
+  color: var(--color-danger);
 }
 
 .admin-badge--active {
-  background: rgba(22, 163, 74, 0.12);
-  color: #15803d;
+  background: color-mix(in srgb, var(--color-secondary) 18%, var(--color-bg-surface));
+  color: var(--color-text-main);
 }
 
 .admin-badge--inactive {
-  background: rgba(0, 0, 0, 0.06);
+  background: var(--color-bg-tertiary);
   color: var(--color-text-muted);
 }
 
@@ -289,7 +289,7 @@
     position: sticky;
     top: 0;
     z-index: 150;
-    box-shadow: 0 1px 6px rgba(234, 88, 12, 0.06);
+    box-shadow: 0 1px 6px color-mix(in srgb, var(--color-text-main) 5%, transparent);
   }
 
   .admin-panel__topbar-menu,
@@ -336,7 +336,7 @@
 
   .admin-panel--sidebar-open .admin-panel__sidebar {
     transform: translateX(0);
-    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.25);
+    box-shadow: var(--shadow-float);
   }
 
   .admin-panel__sidebar-close {
@@ -348,14 +348,14 @@
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0);
+    background: transparent;
     z-index: 190;
     pointer-events: none;
     transition: background 0.28s;
   }
 
   .admin-panel--sidebar-open .admin-panel__overlay {
-    background: rgba(0, 0, 0, 0.45);
+    background: color-mix(in srgb, var(--color-text-main) 45%, transparent);
     pointer-events: auto;
   }
 

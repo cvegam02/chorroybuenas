@@ -202,6 +202,13 @@ export const BoardCountSelector = ({
   return (
     <div className={`board-count${isDialog ? ' board-count--dialog' : ''}`}>
       <div className="board-count__inner">
+        {/* En celular, «Volver» va arriba de la muestra y «Generar» queda pegado abajo (FEAT-68, US R13) */}
+        {!isDialog && (
+          <button type="button" onClick={onBack} className="board-count__back board-count__back--top" disabled={isGenerating}>
+            <FaArrowLeft aria-hidden="true" />
+            {t('boardGenerator.count.back')}
+          </button>
+        )}
         <form onSubmit={handleSubmit} className="board-count__panel">
           <div>
             {isDialog ? (

@@ -1,4 +1,5 @@
-/* C2 Tableros, rediseño (FEAT-34, US A4): selector de cantidad y pila de hojas de muestra. */
+/* C2 Tableros (FEAT-34, US A4; look del rediseño en FEAT-68, US R13): selector de cantidad y pila de hojas de muestra.
+   En celular «Generar» queda pegado abajo. */
 
 .board-count {
   background: var(--color-bg-base);
@@ -28,10 +29,12 @@
 }
 
 .board-count__title {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
   font-family: var(--font-display);
-  font-size: 26px;
-  line-height: 1.2;
+  font-size: clamp(1.875rem, 4vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
   color: var(--color-text-main);
 }
 
@@ -56,16 +59,16 @@
   justify-content: center;
   width: 56px;
   height: 56px;
-  border: 1px solid var(--color-primary-lightest);
-  border-radius: var(--radius-md);
-  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-surface);
   color: var(--color-primary-dark);
   font-size: 20px;
   cursor: pointer;
 }
 
 .board-count__step:hover:not(:disabled) {
-  border-color: var(--color-primary-lighter);
+  border-color: var(--color-primary);
   background: var(--color-primary-lightest);
 }
 
@@ -82,9 +85,10 @@
   gap: 8px;
   min-width: 0;
   padding: 6px 8px;
-  border: 2px solid var(--color-primary);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
   background: var(--color-bg-surface);
+  box-shadow: var(--shadow-sm);
   cursor: text;
 }
 
@@ -96,8 +100,9 @@
   background: transparent;
   color: var(--color-text-main);
   font: inherit;
-  font-size: 40px;
-  font-weight: 700;
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
   line-height: 1.2;
   text-align: center;
   box-sizing: content-box;
@@ -113,8 +118,9 @@
 }
 
 .board-count__unit {
+  color: var(--color-text-muted);
   font-size: 18px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .board-count__error {
@@ -133,11 +139,12 @@
 }
 
 .board-count__shortcut {
-  padding: 8px 14px;
-  border: 1px solid var(--color-primary-lightest);
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--color-border-dark);
   border-radius: var(--radius-full);
   background: var(--color-bg-surface);
-  color: var(--color-primary-dark);
+  color: var(--color-text-main);
   font: inherit;
   font-size: 15px;
   font-weight: 700;
@@ -145,16 +152,17 @@
 }
 
 .board-count__shortcut:hover {
-  border-color: var(--color-primary-lighter);
+  border-color: var(--color-primary);
 }
 
 .board-count__shortcut--suggested {
-  background: var(--color-primary-lightest);
+  color: var(--color-primary-dark);
 }
 
 .board-count__shortcut[aria-pressed='true'] {
-  border-color: var(--color-primary);
-  box-shadow: inset 0 0 0 1px var(--color-primary);
+  border-color: var(--color-primary-dark);
+  background: var(--color-primary-dark);
+  color: var(--color-text-inverted);
 }
 
 /* Sugerencia y aviso de cartas insuficientes */
@@ -165,14 +173,12 @@
   align-items: flex-start;
   gap: 12px;
   padding: 14px 16px;
-  border: 1px solid var(--color-primary-lightest);
   border-radius: var(--radius-md);
-  background: var(--color-bg-surface);
+  background: var(--color-card-cream);
 }
 
 .board-count__warning {
-  border-color: var(--color-primary-lighter);
-  background: var(--color-bg-subtle);
+  background: var(--color-accent-light);
 }
 
 .board-count__note-icon {
@@ -183,7 +189,7 @@
   width: 36px;
   height: 36px;
   border-radius: var(--radius-sm);
-  background: var(--color-primary-lightest);
+  background: var(--color-bg-surface);
   color: var(--color-primary-dark);
   font-size: 18px;
 }
@@ -236,21 +242,26 @@
 
 .board-count__generate {
   flex: 1 1 100%;
+  min-height: 52px;
   padding: 14px 26px;
-  background: var(--color-primary);
+  background: var(--color-primary-dark);
   color: var(--color-text-inverted);
   font-size: 17px;
-  box-shadow: var(--shadow-md);
+  font-weight: 800;
 }
 
 .board-count__generate:hover:not(:disabled) {
-  background: var(--color-primary-dark);
+  background: var(--color-text-main);
 }
 
 .board-count__generate:disabled {
   opacity: 0.5;
-  box-shadow: none;
   cursor: not-allowed;
+}
+
+/* «Volver» de arriba: solo en la página, en celular. */
+.board-count__back--top {
+  display: none;
 }
 
 .board-count button:focus-visible {
@@ -274,11 +285,16 @@
   left: 0;
   width: calc(250 * var(--u));
   padding: calc(11 * var(--u));
-  border: 1px solid var(--color-primary-lightest);
+  border: 1px solid var(--color-border-dark);
   border-radius: var(--radius-sm);
   background: var(--color-paper-cream);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-sm);
   box-sizing: border-box;
+}
+
+/* La hoja del frente: mismo borde fino que las de atrás, con sombra un poco más marcada. */
+.board-pile__sheet--0 {
+  box-shadow: var(--shadow-md);
 }
 
 .board-pile__sheet--1 {
@@ -347,6 +363,42 @@
 @keyframes board-pile-in {
   from {
     opacity: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .board-count__shortcuts {
+    gap: 6px;
+  }
+
+  .board-count__shortcut {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .board-count:not(.board-count--dialog) .board-count__back--top {
+    display: inline-flex;
+    order: 3;
+    align-self: flex-start;
+    margin: -12px 0 -8px -14px;
+  }
+
+  .board-count:not(.board-count--dialog) .board-count__actions .board-count__back {
+    display: none;
+  }
+
+  /* «Generar N tableros» pegado abajo de la pantalla. */
+  .board-count:not(.board-count--dialog) .board-count__actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    margin: 0 -16px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--color-border);
+    background: var(--color-bg-base);
+    box-shadow: 0 -6px 16px color-mix(in srgb, var(--color-text-main) 8%, transparent);
   }
 }
 

@@ -1,15 +1,19 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { FaImages, FaLock, FaUsers } from 'react-icons/fa';
+import { FaArrowRight, FaImages, FaLock } from 'react-icons/fa';
 import { useAuth } from '../../contexts/AuthContext';
 import { LoteriaInviteRepository } from '../../repositories/LoteriaInviteRepository';
 import type { InvitePreview } from '../../utils/loteriaInvite';
 import { logger } from '../../utils/logger';
 import { EmailAuthModal } from '../Auth/EmailAuthModal';
+import { HOME_CARDS, HOME_CARD_SIZE } from '../LandingPage/homeCards';
 import './JoinLoteriaPage.css';
 
 type PageState = { kind: 'loading' } | { kind: 'error' } | { kind: 'ready'; preview: InvitePreview };
+
+/** Abanico de cartas de ejemplo de la invitación abierta (FEAT-68, decisión 26). */
+const FAN_CARDS = [HOME_CARDS[4], HOME_CARDS[2], HOME_CARDS[7]];
 
 /** A dónde llega cada quien: el dueño a su lotería (U2), el invitado a la vista de invitado (U5). */
 const loteriaPath = (role: 'owner' | 'guest', setId: string) =>
@@ -100,7 +104,7 @@ export const JoinLoteriaPage = () => {
         <>
           <h1 className="join-loteria__title">{t('join.errorTitle')}</h1>
           <p className="join-loteria__text">{t('join.errorText')}</p>
-          <button type="button" className="join-loteria__button" onClick={load}>
+          <button type="button" className="btn btn--light join-loteria__button" onClick={load}>
             {t('join.retry')}
           </button>
         </>
@@ -111,12 +115,12 @@ export const JoinLoteriaPage = () => {
       const isRemoved = preview.status === 'removed';
       return (
         <>
-          <span className="join-loteria__badge join-loteria__badge--muted" aria-hidden="true">
+          <span className="join-loteria__badge" aria-hidden="true">
             <FaLock />
           </span>
           <h1 className="join-loteria__title">{t(isRemoved ? 'join.removedTitle' : 'join.unavailableTitle')}</h1>
           <p className="join-loteria__text">{t(isRemoved ? 'join.removedText' : 'join.unavailableText')}</p>
-          <Link to="/" className="join-loteria__button">
+          <Link to="/" className="btn btn--light join-loteria__button">
             {t('join.goHome')}
           </Link>
         </>
@@ -124,9 +128,11 @@ export const JoinLoteriaPage = () => {
     }
     return (
       <>
-        <span className="join-loteria__badge" aria-hidden="true">
-          <FaUsers />
-        </span>
+        <div className="join-loteria__fan" aria-hidden="true">
+          {FAN_CARDS.map((card) => (
+            <img key={card.src} className="join-loteria__fan-card" src={card.src} alt="" {...HOME_CARD_SIZE} />
+          ))}
+        </div>
         <p className="join-loteria__eyebrow">{t('join.eyebrow')}</p>
         <h1 className="join-loteria__title">{preview.setName}</h1>
         <ul className="join-loteria__facts">
@@ -144,11 +150,16 @@ export const JoinLoteriaPage = () => {
         )}
         <button
           type="button"
-          className="join-loteria__button join-loteria__button--primary"
+          className="btn btn--primary join-loteria__button"
           onClick={enter}
           disabled={isJoining}
         >
           {isJoining ? t('common.loading') : t('join.enter')}
+          {!isJoining && (
+            <span className="btn__arrow" aria-hidden="true">
+              <FaArrowRight />
+            </span>
+          )}
         </button>
         {!userId && <p className="join-loteria__hint">{t('join.accountHint')}</p>}
       </>

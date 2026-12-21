@@ -21,7 +21,7 @@
 .batch-upload__bar {
   height: 8px;
   border-radius: var(--radius-full);
-  background: var(--color-primary-lightest);
+  background: var(--color-border);
   overflow: hidden;
 }
 
@@ -29,7 +29,7 @@
   display: block;
   height: 100%;
   border-radius: var(--radius-full);
-  background: var(--color-primary);
+  background: var(--color-primary-dark);
   transition: width 0.3s ease;
 }
 
@@ -62,7 +62,7 @@
 }
 
 .batch-upload__thumb--current {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--color-primary-dark);
   outline-offset: 1px;
 }
 

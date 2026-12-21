@@ -267,7 +267,7 @@ Todos los casos de este bloque están por construir (§17, §18).
 ### 24. Ver el catálogo de loterías temáticas 🔧
 - **Actor(es)**: Visitante o usuario registrado.
 - **Precondiciones**: Ninguna.
-- **Flujo principal**: (1) Abre «Temáticas». (2) Ve las loterías visibles agrupadas por temática, con portada, modo, número de cartas y de tableros, y precio. (3) Abre una y ve su portada, sus cartas de muestra con marca de agua, qué incluye y su descripción (§18).
+- **Flujo principal**: (1) Abre «Temáticas». (2) Ve las loterías visibles ordenadas por temática, cada una con su temática, y puede filtrar por temática (desde el 2026-12-21, FEAT-68), con portada, modo, número de cartas y de tableros, y precio. (3) Abre una y ve su portada, sus cartas de muestra con marca de agua, qué incluye y su descripción (§18).
 - **Excepciones**: No hay loterías visibles: se le avisa y se le ofrece crear su propia lotería. La lotería ya no es visible: se le avisa que ya no está disponible, salvo que la haya comprado.
 - **Resultado**: La persona sabe qué puede comprar.
 - **Estados afectados**: Ninguno.

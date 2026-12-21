@@ -42,20 +42,21 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   padding: 0;
-  border: none;
+  border: 1px solid var(--color-border-dark);
   border-radius: var(--radius-full);
   background: transparent;
-  color: var(--color-text-muted);
+  color: var(--color-text-main);
   cursor: pointer;
   transition: background 0.2s, color 0.2s;
 }
 
 .purchase-history-modal__close:hover {
-  background: var(--color-bg-subtle);
+  background: var(--color-bg-surface);
   color: var(--color-text-main);
+  border-color: var(--color-primary);
 }
 
 .purchase-history-modal__body {
@@ -143,8 +144,8 @@
 }
 
 .purchase-history-modal__cell-amount {
-  font-weight: 600;
-  color: var(--color-primary);
+  font-weight: 800;
+  color: var(--color-text-main);
 }
 
 /* Vista móvil: tarjetas en lugar de tabla */
@@ -165,6 +166,9 @@
 
   .purchase-history-modal__title {
     font-size: 1.125rem;
+    color: var(--color-text-main);
+    font-weight: 800;
+    letter-spacing: -0.02em;
   }
 
   .purchase-history-modal__body {

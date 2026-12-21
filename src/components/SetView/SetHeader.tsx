@@ -227,7 +227,7 @@ export const SetHeader = ({
               {details.state.kind === 'ready' && (
                 <button
                   type="button"
-                  className="set-button set-button--primary set-button--large"
+                  className="set-button set-button--primary set-button--large set-header__download"
                   onClick={onDownload}
                   disabled={isDownloading}
                 >

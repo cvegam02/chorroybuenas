@@ -1,13 +1,14 @@
-/* P9 — «Unirse a una lotería» (FEAT-56, US B2). Zona pública: mismo fondo que las páginas informativas. */
+/* P9 — «Unirse a una lotería» (FEAT-56, US B2; estilo del rediseño en FEAT-68, US R11: abanico de cartas de
+   ejemplo como pieza estrella, título grande y botón a lo ancho). */
 
 .join-loteria {
   display: flex;
-  align-items: flex-start;
   justify-content: center;
   box-sizing: border-box;
   min-height: 70vh;
-  padding: 56px 16px 64px;
-  background: linear-gradient(180deg, var(--color-bg-primary) 0%, var(--color-bg-tertiary) 100%);
+  padding: 48px 20px 80px;
+  background: var(--color-bg-base);
+  color: var(--color-text-main);
   font-family: var(--font-body);
 }
 
@@ -15,16 +16,59 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   box-sizing: border-box;
   width: 100%;
-  max-width: 460px;
-  padding: 36px 32px 32px;
-  border-radius: var(--radius-lg);
-  background: var(--color-bg-surface);
-  box-shadow: 0 20px 40px color-mix(in srgb, var(--color-text-main) 12%, transparent);
-  color: var(--color-text-main);
+  max-width: 480px;
   text-align: center;
+}
+
+/* Abanico de tres cartas: la única pieza con borde café y sombra dura de la página (decisión 25). */
+.join-loteria__fan {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  margin-bottom: 12px;
+}
+
+.join-loteria__fan-card {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 136px;
+  height: auto;
+  margin-left: -68px;
+  border: var(--border-ink);
+  border-radius: 10px;
+  box-shadow: 5px 5px 0 var(--color-text-main);
+  transform-origin: 50% 120%;
+  animation: join-fan-open 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.join-loteria__fan-card:nth-child(1) {
+  --fan-to: translateX(-86px) rotate(-13deg);
+  transform: var(--fan-to);
+}
+
+.join-loteria__fan-card:nth-child(2) {
+  --fan-to: translateY(-12px);
+  z-index: 1;
+  transform: var(--fan-to);
+}
+
+.join-loteria__fan-card:nth-child(3) {
+  --fan-to: translateX(86px) rotate(13deg);
+  transform: var(--fan-to);
+}
+
+@keyframes join-fan-open {
+  from {
+    transform: none;
+  }
+
+  to {
+    transform: var(--fan-to);
+  }
 }
 
 .join-loteria__badge {
@@ -34,30 +78,28 @@
   width: 64px;
   height: 64px;
   border-radius: 20px;
-  background: color-mix(in srgb, var(--color-secondary) 20%, var(--color-bg-surface));
+  background: var(--color-accent-light);
   color: var(--color-text-main);
-  font-size: 28px;
-}
-
-.join-loteria__badge--muted {
-  background: var(--color-bg-subtle);
-  color: var(--color-text-muted);
+  font-size: 26px;
 }
 
 .join-loteria__eyebrow {
-  margin: 4px 0 0;
+  margin: 0;
   color: var(--color-primary-dark);
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .join-loteria__title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 30px;
-  line-height: 1.15;
+  font-size: clamp(2rem, 7vw + 0.5rem, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  text-wrap: balance;
   overflow-wrap: anywhere;
 }
 
@@ -75,74 +117,46 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 12px;
+  padding: 6px 14px;
   border-radius: var(--radius-full);
-  background: var(--color-primary-lightest);
-  color: var(--color-primary-dark);
-  font-size: 14px;
+  background: var(--color-card-cream);
+  font-size: 0.9375rem;
   font-weight: 700;
+}
+
+.join-loteria__facts li:nth-child(2) {
+  background: var(--color-secondary-light);
+}
+
+.join-loteria__facts svg {
+  color: var(--color-primary-dark);
 }
 
 .join-loteria__text {
+  max-width: 400px;
   margin: 0;
   color: var(--color-text-muted);
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: 1.0625rem;
+  line-height: 1.55;
 }
 
 .join-loteria__button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
   width: 100%;
-  min-height: 52px;
   margin-top: 8px;
-  padding: 14px 22px;
-  border: 1px solid var(--color-primary-lightest);
-  border-radius: var(--radius-full);
-  background: var(--color-bg-surface);
-  color: var(--color-primary-dark);
-  font: inherit;
-  font-size: 16px;
-  font-weight: 700;
   text-decoration: none;
-  cursor: pointer;
-}
-
-.join-loteria__button--primary {
-  border-color: var(--color-primary);
-  background: var(--color-primary);
-  color: var(--color-text-inverted);
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--color-primary) 30%, transparent);
-}
-
-.join-loteria__button--primary:hover:not(:disabled) {
-  border-color: var(--color-primary-dark);
-  background: var(--color-primary-dark);
-}
-
-.join-loteria__button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.join-loteria__button:focus-visible {
-  outline: 2px solid var(--color-primary-dark);
-  outline-offset: 2px;
 }
 
 .join-loteria__hint {
   margin: 0;
   color: var(--color-text-muted);
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .join-loteria__error {
   margin: 0;
   color: var(--color-danger);
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 0.875rem;
+  font-weight: 700;
 }
 
 .join-loteria__loading {
@@ -170,14 +184,49 @@
 
 @media (max-width: 640px) {
   .join-loteria {
-    padding: 28px 16px 48px;
+    padding: 28px 16px 56px;
   }
 
-  .join-loteria__card {
-    padding: 28px 20px 24px;
+  .join-loteria__fan {
+    height: 200px;
   }
 
-  .join-loteria__title {
-    font-size: 26px;
+  .join-loteria__fan-card {
+    width: 108px;
+    margin-left: -54px;
+  }
+
+  .join-loteria__fan-card:nth-child(1) {
+    --fan-to: translateX(-70px) rotate(-13deg);
+  }
+
+  .join-loteria__fan-card:nth-child(3) {
+    --fan-to: translateX(70px) rotate(13deg);
+  }
+}
+
+@media (max-width: 380px) {
+  .join-loteria__fan {
+    height: 176px;
+  }
+
+  .join-loteria__fan-card {
+    width: 92px;
+    margin-left: -46px;
+  }
+
+  .join-loteria__fan-card:nth-child(1) {
+    --fan-to: translateX(-58px) rotate(-11deg);
+  }
+
+  .join-loteria__fan-card:nth-child(3) {
+    --fan-to: translateX(58px) rotate(11deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .join-loteria__fan-card,
+  .join-loteria__spinner {
+    animation: none;
   }
 }

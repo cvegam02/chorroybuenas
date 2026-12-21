@@ -68,7 +68,11 @@ export const BoardPreview = ({ boards, onModify, onConfirm, onRegenerate, error 
           </div>
 
           <div className="board-preview__actions">
-            <button type="button" onClick={onConfirm} className="board-preview__button board-preview__button--primary">
+            <button
+              type="button"
+              onClick={onConfirm}
+              className="board-preview__button board-preview__button--primary board-preview__download--top"
+            >
               <FaDownload aria-hidden="true" />
               {t('boardGenerator.preview.actions.downloadPDF')}
             </button>
@@ -119,6 +123,14 @@ export const BoardPreview = ({ boards, onModify, onConfirm, onRegenerate, error 
         </div>
 
         <p className="board-preview__hint">{t('boardGenerator.preview.hint')}</p>
+
+        {/* En celular, «Descargar PDF» vive aquí, pegado abajo de la pantalla (FEAT-68, US R14) */}
+        <div className="board-preview__download-bar">
+          <button type="button" onClick={onConfirm} className="board-preview__button board-preview__button--primary">
+            <FaDownload aria-hidden="true" />
+            {t('boardGenerator.preview.actions.downloadPDF')}
+          </button>
+        </div>
       </div>
 
       {selectedBoardIndex !== null && (

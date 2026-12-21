@@ -1,140 +1,124 @@
-/* «Perfecta para cualquier ocasión», como cartas de lotería (FEAT-32, P1) */
+/* Ocasiones (FEAT-68, US R2). */
 
-.landing-occasions {
+.home-occasions__header {
   display: flex;
-  flex-direction: column;
-  gap: 32px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 30px;
+  margin-bottom: 56px;
 }
 
-.landing-occasions__list {
+.home .home-occasions__title {
+  margin-bottom: 0;
+}
+
+.home-occasions__subtitle {
+  max-width: 340px;
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.home-occasions {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px 16px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.landing-occasions__item {
+.home-occasions__item {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  text-align: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 220px;
+  padding: 26px;
+  border-radius: var(--radius-lg);
+  background: var(--tile-tint);
+  color: var(--color-text-main);
 }
 
-.landing-occasions__card {
-  width: 100%;
-  max-width: 180px;
-  aspect-ratio: 2 / 3;
-  padding: 8px;
-  border-radius: var(--radius-sm);
-  background: var(--color-card-cream);
-  box-shadow: var(--shadow-lg);
+/* Cada ocasión con su color de la paleta. */
+.home-occasions__item--babyShower {
+  --tile-tint: var(--color-card-pink);
 }
 
-.landing-occasions__item:nth-child(6n + 1) .landing-occasions__card {
-  transform: rotate(-3deg);
+.home-occasions__item--family {
+  --tile-tint: var(--color-primary-light);
 }
 
-.landing-occasions__item:nth-child(6n + 2) .landing-occasions__card {
-  transform: rotate(2deg);
+.home-occasions__item--office {
+  --tile-tint: var(--color-card-blue);
 }
 
-.landing-occasions__item:nth-child(6n + 3) .landing-occasions__card {
-  transform: rotate(-1deg);
+.home-occasions__item--friends {
+  --tile-tint: var(--color-secondary-light);
 }
 
-.landing-occasions__item:nth-child(6n + 4) .landing-occasions__card {
-  transform: rotate(3deg);
+.home-occasions__item--kids {
+  --tile-tint: var(--color-accent-light);
 }
 
-.landing-occasions__item:nth-child(6n + 5) .landing-occasions__card {
-  transform: rotate(-2deg);
+.home-occasions__item--party {
+  --tile-tint: var(--color-card-lilac);
 }
 
-.landing-occasions__item:nth-child(6n) .landing-occasions__card {
-  transform: rotate(1deg);
-}
-
-.landing-occasions__face {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* La escena va de fondo; el tinte de color a la izquierda deja leer el texto café. */
+.home-occasions__image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
   width: 100%;
   height: 100%;
-  border: 3px solid var(--color-card-ink);
-  color: var(--color-card-ink);
+  object-fit: cover;
+  object-position: right center;
 }
 
-.landing-occasions__face--pink {
-  background: var(--color-card-pink);
-}
-
-.landing-occasions__face--teal {
-  background: var(--color-secondary);
-}
-
-.landing-occasions__face--yellow {
-  background: var(--color-accent);
-}
-
-.landing-occasions__face--orange {
-  background: var(--color-primary-light);
-}
-
-.landing-occasions__face--blue {
-  background: var(--color-card-blue);
-}
-
-.landing-occasions__face--lilac {
-  background: var(--color-card-lilac);
-}
-
-.landing-occasions__number,
-.landing-occasions__name {
+.home-occasions__item::before {
+  content: '';
   position: absolute;
-  margin: 0;
-  color: var(--color-text-inverted);
-  font-family: 'ArvoCarta', serif;
-  font-weight: 700;
-  paint-order: stroke fill;
-  text-shadow: 0 2px 3px color-mix(in srgb, var(--color-card-ink) 35%, transparent);
-  -webkit-text-stroke: 1.5px var(--color-card-ink);
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--tile-tint) 94%, transparent) 0%,
+    color-mix(in srgb, var(--tile-tint) 80%, transparent) 40%,
+    color-mix(in srgb, var(--tile-tint) 0%, transparent) 82%
+  );
 }
 
-.landing-occasions__number {
-  top: 6px;
-  left: 9px;
-  font-size: 24px;
-}
-
-.landing-occasions__name {
-  right: 4px;
-  bottom: 8px;
-  left: 4px;
-  font-size: 17px;
+.home .home-occasions__name {
+  max-width: 60%;
+  font-size: 1.625rem;
+  letter-spacing: -0.03em;
   line-height: 1.1;
-  text-transform: uppercase;
 }
 
-.landing-occasions__icon {
-  width: 78px;
-  height: 78px;
-}
-
-.landing-occasions__description {
-  max-width: 180px;
+.home-occasions__description {
+  max-width: 60%;
   margin: 0;
-  color: var(--color-text-muted);
-  font-size: 15px;
-  line-height: 1.4;
+  color: var(--color-text-main);
+  font-weight: 600;
+  font-size: 0.9375rem;
 }
 
-@media (min-width: 769px) {
-  .landing-occasions__list {
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 28px 20px;
+@media (max-width: 900px) {
+  .home-occasions {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .home-occasions {
+    grid-template-columns: 1fr;
+  }
+
+  .home-occasions__item {
+    min-height: 180px;
   }
 }

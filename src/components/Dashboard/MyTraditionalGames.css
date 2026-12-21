@@ -13,7 +13,7 @@
   justify-content: center;
   width: 40px;
   height: 40px;
-  border: 1px solid var(--color-primary-lightest);
+  border: 1px solid var(--color-border-dark);
   border-radius: var(--radius-full);
   background: var(--color-bg-surface);
   color: var(--color-primary-dark);
@@ -21,7 +21,8 @@
 }
 
 .my-traditional__icon:hover:not(:disabled) {
-  background: var(--color-primary-lightest);
+  background: var(--color-bg-surface);
+  border-color: var(--color-primary);
 }
 
 .my-traditional__icon:disabled {

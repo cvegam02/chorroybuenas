@@ -1,15 +1,19 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { FaBullhorn, FaCircle, FaLayerGroup, FaThLarge } from 'react-icons/fa';
+import { FaArrowRight, FaBullhorn, FaCircle, FaLayerGroup, FaThLarge } from 'react-icons/fa';
 import type { FaqItem } from '../../utils/faqJsonLd';
+import { CLASSIC_CARDS } from '../../utils/classicCards';
 import { minCardsForGrid } from '../../utils/gridRules';
 import { BOARD_CELLS, PLAYS, boardCellTone } from '../../utils/playBoards';
 import { FaqSection } from '../Faq/FaqSection';
+import { StepScene } from './StepScene';
+import { revealOnScroll } from '../LandingPage/homeMotion';
 import '../../fonts/arvoCarta.css';
 import '../LandingPage/LandingPage.css';
-import '../LandingPage/LandingFinalCta.css';
-import '../LandingPage/PageHero.css';
+import '../LandingPage/LandingHome.css';
+import '../LandingPage/LandingAboutFaq.css';
+import '../LandingPage/LandingClosing.css';
 import './HowToPlay.css';
 
 const NEEDS = [
@@ -31,14 +35,18 @@ const VERSES = [
 
 const FAQ_IDS = ['cards', 'board', 'chorro', 'shout', 'tie', 'markers'] as const;
 
-/** P3 ¿Cómo se juega? (FEAT-33, US A5). */
+/** P3 ¿Cómo se juega? (FEAT-33, US A5). Rediseño: FEAT-68, US R4. */
 export const HowToPlay = () => {
   const { t } = useTranslation();
   // Los mínimos de cartas salen de la misma regla que usa el generador de tableros.
   const minimums = { kids: minCardsForGrid(9), classic: minCardsForGrid(16) };
 
+  const rootRef = useRef<HTMLElement>(null);
+
   useEffect(() => {
     window.scrollTo(0, 0);
+    const root = rootRef.current;
+    return root ? revealOnScroll(root) : undefined;
   }, []);
 
   const faqItems: FaqItem[] = FAQ_IDS.map((id) => ({
@@ -47,93 +55,95 @@ export const HowToPlay = () => {
   }));
 
   return (
-    <main className="landing-page how-to-play">
-      <section className="page-hero">
-        <div className="page-hero__inner">
-          <div className="page-hero__content">
-            <h1 className="page-hero__title">{t('howToPlay.hero.title')}</h1>
-            <p className="page-hero__description">{t('howToPlay.hero.description')}</p>
+    <main className="landing-page home how-to-play" ref={rootRef}>
+      <div className="home-wrap">
+        <header className="how-to-play__hero">
+          <div>
+            <h1 className="how-to-play__title">{t('howToPlay.hero.title')}</h1>
+            <p className="how-to-play__lead">{t('howToPlay.hero.description')}</p>
           </div>
-          <div className="page-hero__media">
+          <div className="how-to-play__hero-media">
             <img
-              className="page-hero__image"
               src="/media/inicio/mesa-loteria.jpg"
               alt={t('howToPlay.hero.imageAlt')}
-              width={560}
-              height={420}
+              width={1200}
+              height={800}
             />
           </div>
-        </div>
-      </section>
+        </header>
 
-      <section className="landing-section">
-        <div className="landing-section__inner how-to-play__block">
-          <h2 className="landing-section__title how-to-play__centered">{t('howToPlay.need.title')}</h2>
+        <section className="home-section how-to-play__needs-section">
+          <h2 className="home-heading reveal">{t('howToPlay.need.title')}</h2>
           <ul className="how-to-play__needs">
             {NEEDS.map(({ id, Icon }) => (
-              <li key={id} className="how-to-play__need">
-                <span className="how-to-play__need-icon">
-                  <Icon aria-hidden="true" />
-                </span>
+              <li key={id} className="how-to-play__need reveal">
+                <Icon className="how-to-play__need-icon" aria-hidden="true" />
                 <h3 className="how-to-play__item-title">{t(`howToPlay.need.${id}.title`)}</h3>
                 <p className="how-to-play__text">{t(`howToPlay.need.${id}.text`)}</p>
               </li>
             ))}
           </ul>
-        </div>
-      </section>
+        </section>
+      </div>
 
-      <section className="landing-section landing-section--band">
-        <div className="landing-section__inner how-to-play__block">
-          <h2 className="landing-section__title how-to-play__centered">{t('howToPlay.steps.title')}</h2>
+      <section className="home-band how-to-play__steps-band">
+        <div className="how-to-play__band-inner">
+          <h2 className="home-heading how-to-play__band-title reveal">{t('howToPlay.steps.title')}</h2>
           <ol className="how-to-play__steps">
             {STEPS.map((id, index) => (
-              <li key={id} className="how-to-play__step">
+              <li key={id} className="how-to-play__step reveal">
+                <StepScene id={id} />
                 <span className="how-to-play__step-number" aria-hidden="true">
                   {index + 1}
                 </span>
-                <div>
-                  <h3 className="how-to-play__item-title">{t(`howToPlay.steps.${id}.title`)}</h3>
-                  <p className="how-to-play__text">{t(`howToPlay.steps.${id}.text`)}</p>
-                </div>
+                <h3 className="how-to-play__item-title">{t(`howToPlay.steps.${id}.title`)}</h3>
+                <p className="how-to-play__text">{t(`howToPlay.steps.${id}.text`)}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="landing-section">
-        <div className="landing-section__inner how-to-play__calling">
-          <div className="how-to-play__calling-text">
-            <h2 className="landing-section__title">{t('howToPlay.calling.title')}</h2>
-            <p className="how-to-play__text how-to-play__text--large">{t('howToPlay.calling.text1')}</p>
-            <p className="how-to-play__text how-to-play__text--large">{t('howToPlay.calling.text2')}</p>
+      <div className="home-wrap">
+        <section className="home-section how-to-play__calling">
+          <div className="how-to-play__calling-text reveal">
+            <h2 className="home-heading">{t('howToPlay.calling.title')}</h2>
+            <p className="how-to-play__lead">{t('howToPlay.calling.text1')}</p>
+            <p className="how-to-play__text">{t('howToPlay.calling.text2')}</p>
           </div>
+          {/* Cada verso junto a su carta ilustrada; la carta ya lleva número y nombre, por eso el título no se repite. */}
           <ul className="how-to-play__verses">
             {VERSES.map(({ id, number }) => (
-              <li key={id} className="how-to-play__verse">
-                <div className="how-to-play__verse-head">
-                  <h3 className="how-to-play__verse-name">{t(`howToPlay.calling.${id}.name`)}</h3>
-                  <span className="how-to-play__verse-number">{number}</span>
+              <li key={id} className="how-to-play__verse reveal">
+                <img
+                  className="how-to-play__verse-card"
+                  src={CLASSIC_CARDS[number - 1].src}
+                  alt=""
+                  width={600}
+                  height={900}
+                  loading="lazy"
+                />
+                <div>
+                  <h3 className="home-sr-only">{t(`howToPlay.calling.${id}.name`)}</h3>
+                  <p className="how-to-play__verse-text" lang="es">
+                    {t(`howToPlay.calling.${id}.verse`)}
+                  </p>
                 </div>
-                <p className="how-to-play__verse-text" lang="es">
-                  {t(`howToPlay.calling.${id}.verse`)}
-                </p>
               </li>
             ))}
           </ul>
-        </div>
-      </section>
+        </section>
+      </div>
 
-      <section className="landing-section landing-section--band">
-        <div className="landing-section__inner how-to-play__block">
-          <div className="landing-section__header">
-            <h2 className="landing-section__title">{t('howToPlay.plays.title')}</h2>
-            <p className="landing-section__subtitle">{t('howToPlay.plays.intro')}</p>
+      <section className="home-band how-to-play__plays-band">
+        <div className="how-to-play__band-inner">
+          <div className="how-to-play__header reveal">
+            <h2 className="home-heading how-to-play__band-title">{t('howToPlay.plays.title')}</h2>
+            <p className="how-to-play__text">{t('howToPlay.plays.intro')}</p>
           </div>
           <ul className="how-to-play__plays">
             {PLAYS.map(({ id, marked }) => (
-              <li key={id} className={`how-to-play__play ${id === 'lleno' ? 'how-to-play__play--main' : ''}`}>
+              <li key={id} className={`how-to-play__play reveal${id === 'lleno' ? ' how-to-play__play--main' : ''}`}>
                 {id === 'lleno' && <span className="how-to-play__prize">{t('howToPlay.plays.mainPrize')}</span>}
                 {/* El tablero es un dibujo: quien no lo ve recibe su descripción. */}
                 <div className="how-to-play__board" role="img" aria-label={t(`howToPlay.plays.${id}.boardAlt`)}>
@@ -153,54 +163,53 @@ export const HowToPlay = () => {
               </li>
             ))}
           </ul>
-          <p className="how-to-play__text how-to-play__centered">{t('howToPlay.plays.others')}</p>
+          <p className="how-to-play__others reveal">{t('howToPlay.plays.others')}</p>
         </div>
       </section>
 
-      <section className="landing-section">
-        <div className="landing-section__inner how-to-play__pair">
-          <div className="how-to-play__card how-to-play__card--dark">
+      <div className="home-wrap">
+        <section className="home-section how-to-play__pair">
+          <div className="how-to-play__buenas-block reveal">
             <h2 className="how-to-play__buenas">{t('howToPlay.buenas.title')}</h2>
-            <p className="how-to-play__card-text">{t('howToPlay.buenas.text')}</p>
+            <p className="how-to-play__buenas-text">{t('howToPlay.buenas.text')}</p>
           </div>
-          <div className="how-to-play__card">
-            <h2 className="how-to-play__card-title">{t('howToPlay.bet.title')}</h2>
-            <p className="how-to-play__card-text">{t('howToPlay.bet.text')}</p>
+          <div className="how-to-play__note reveal">
+            <h2 className="how-to-play__note-title">{t('howToPlay.bet.title')}</h2>
+            <p className="how-to-play__text">{t('howToPlay.bet.text')}</p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="landing-section landing-section--band">
-        <div className="landing-section__inner how-to-play__pair">
-          <div className="how-to-play__card">
-            <span className="how-to-play__tag how-to-play__tag--kids">{t('howToPlay.kids.tag')}</span>
-            <h2 className="how-to-play__card-title">{t('howToPlay.kids.title')}</h2>
-            <p className="how-to-play__card-text">{t('howToPlay.kids.text', minimums)}</p>
+        <section className="home-section home-section--flush how-to-play__tips">
+          <div className="how-to-play__note reveal">
+            <span className="pill how-to-play__tag how-to-play__tag--kids">{t('howToPlay.kids.tag')}</span>
+            <h2 className="how-to-play__note-title">{t('howToPlay.kids.title')}</h2>
+            <p className="how-to-play__text">{t('howToPlay.kids.text', minimums)}</p>
           </div>
-          <div className="how-to-play__card">
-            <span className="how-to-play__tag">{t('howToPlay.howMany.tag')}</span>
-            <h2 className="how-to-play__card-title">{t('howToPlay.howMany.title')}</h2>
-            <p className="how-to-play__card-text">{t('howToPlay.howMany.text', minimums)}</p>
+          <div className="how-to-play__note reveal">
+            <span className="pill how-to-play__tag">{t('howToPlay.howMany.tag')}</span>
+            <h2 className="how-to-play__note-title">{t('howToPlay.howMany.title')}</h2>
+            <p className="how-to-play__text">{t('howToPlay.howMany.text', minimums)}</p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <FaqSection title={t('howToPlay.faq.title')} items={faqItems} />
+        <FaqSection title={t('howToPlay.faq.title')} items={faqItems} variant="home" />
 
-      <section className="landing-final-cta">
-        <div className="landing-final-cta__box">
-          <h2 className="landing-final-cta__title">{t('howToPlay.cta.title')}</h2>
-          <p className="landing-final-cta__description">{t('howToPlay.cta.text')}</p>
-          <div className="landing-final-cta__actions">
-            <Link to="/cards" className="landing-cta-button landing-final-cta__link">
-              {t('howToPlay.cta.create')} <span aria-hidden="true">→</span>
+        <section className="home-final">
+          <h2 className="home-final__title reveal">{t('howToPlay.cta.title')}</h2>
+          <p className="home-final__description reveal">{t('howToPlay.cta.text')}</p>
+          <div className="how-to-play__final-actions reveal">
+            <Link to="/cards" className="btn btn--primary">
+              {t('howToPlay.cta.create')}{' '}
+              <span className="btn__arrow" aria-hidden="true">
+                <FaArrowRight />
+              </span>
             </Link>
-            <Link to="/tematicas" className="landing-final-cta__link landing-final-cta__link--outline">
+            <Link to="/tematicas" className="btn btn--light">
               {t('howToPlay.cta.themed')}
             </Link>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
   );
 };
